@@ -1,8 +1,7 @@
 import { Badge } from "@/components/ui/badge";
 import { Card, CardHeader } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
+import { ChatPanel } from "@/components/terminal/chat-panel";
 import {
-  sampleChat,
   sampleDecisions,
   sampleHoldings,
   sampleMarkets,
@@ -61,47 +60,6 @@ function MarketStrip() {
         );
       })}
     </div>
-  );
-}
-
-function ChatPanel() {
-  return (
-    <Card className="flex h-full min-h-96 flex-col">
-      <CardHeader
-        title="Agent"
-        right={<Badge tone="accent">paper mode</Badge>}
-      />
-      <div className="flex-1 space-y-4">
-        {sampleChat.map((message, i) => {
-          const own = message.role === "user";
-          return (
-            <div
-              key={i}
-              className={`flex ${own ? "justify-end" : "justify-start"}`}
-            >
-              <div
-                className={`max-w-[85%] rounded-xl px-3.5 py-2.5 text-sm leading-relaxed ${
-                  own
-                    ? "rounded-br-md bg-gradient-to-br from-accent/90 to-accent-2/90 text-accent-ink"
-                    : "rounded-bl-md bg-badge text-white/80"
-                }`}
-              >
-                {message.text}
-              </div>
-            </div>
-          );
-        })}
-      </div>
-      <div className="mt-4">
-        <Input
-          disabled
-          placeholder="Describe a strategy: long SOL-PERP if funding stays under 0.01%..."
-        />
-        <p className="mt-2 font-mono text-[10px] text-white/30">
-          Agent coming online. Sample conversation shown.
-        </p>
-      </div>
-    </Card>
   );
 }
 
