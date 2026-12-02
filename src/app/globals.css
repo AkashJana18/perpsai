@@ -1,26 +1,81 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * PerpsAI design tokens.
+ * Neutral scale adapted from trenchers.ai (see docs/design-reference.md).
+ * Accent swapped to the Solana gradient.
+ */
+
+@theme {
+  /* neutral terminal scale */
+  --color-page-bg: #0f0f0f;
+  --color-page: #171717;
+  --color-panel: #151515;
+  --color-card: #0d0d0d;
+  --color-button: #1a1a1a;
+  --color-button-darkest: #101010;
+  --color-button-hover: #252525;
+  --color-badge: #232323;
+  --color-popup: #1b1b1b;
+  --color-drawer: #1c1c1c;
+  --color-input: #282828;
+  --color-divider: #303030;
+  --color-line: #ffffff1a;
+  --color-line-strong: #ffffff2e;
+
+  /* brand accent: solana gradient */
+  --color-accent: #14f195;
+  --color-accent-2: #9945ff;
+  --color-accent-ink: #04150c;
+
+  /* pnl semantics (trenchers) */
+  --color-up: #2fe0a4;
+  --color-down: #ec397a;
+
+  /* shape */
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+
+  /* hairline depth instead of drop shadows */
+  --shadow-hairline: inset 0 -0.5px 0 #505050, inset 0 0.5px 0 #404040,
+    0 0.5px 0 rgb(255 255 255 / 0.2);
+  --shadow-badge: 0 0.5px 0 rgb(255 255 255 / 0.08);
+  --shadow-panel: inset 0 1px 0 rgb(255 255 255 / 0.04);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo,
+    monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-page-bg text-white font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-accent) 30%, transparent);
+  }
+
+  * {
+    border-color: var(--color-line);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility text-gradient-accent {
+  background: linear-gradient(100deg, #e9ff3d 0%, #14f195 55%, #9945ff 100%);
+  background-clip: text;
+  color: transparent;
+}
+
+@utility tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
