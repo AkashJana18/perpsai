@@ -163,20 +163,39 @@ export function ChatPanel() {
     }
   }
 
-  function confirm(entryId: number) {
+  async function confirm(entryId: number, strategy: Strategy) {
     setEntries((current) =>
       current.map((entry) =>
         entry.id === entryId ? { ...entry, confirmed: true } : entry,
       ),
     );
-    setEntries((current) => [
-      ...current,
-      {
-        id: nextId++,
-        role: "agent",
-        text: "Paper bot started. Every decision lands in the decision log with the data that triggered it.",
-      },
-    ]);
+    try {
+      const res = await fetch("/api/strategies", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ strategy }),
+      });
+      if (!res.ok) {
+        throw new Error(`strategies ${res.status}`);
+      }
+      setEntries((current) => [
+        ...current,
+        {
+          id: nextId++,
+          role: "agent",
+          text: "Paper bot started and saved. Hit Run paper tick in the decision log to see it trade live data.",
+        },
+      ]);
+    } catch {
+      setEntries((current) => [
+        ...current,
+        {
+          id: nextId++,
+          role: "agent",
+          text: "Could not save the strategy right now. Check your keys and try again.",
+        },
+      ]);
+    }
   }
 
   return (
@@ -207,7 +226,7 @@ export function ChatPanel() {
                   <StrategyCard
                     strategy={entry.strategy}
                     confirmed={Boolean(entry.confirmed)}
-                    onConfirm={() => confirm(entry.id)}
+                    onConfirm={() => void confirm(entry.id, entry.strategy!)}
                   />
                 )}
               </div>
