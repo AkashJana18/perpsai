@@ -48,7 +48,7 @@ print('FOUND:', bad) if bad else print('clean')
 
 ## Verification before each commit
 
-1. `npm run lint` and `npx tsc --noEmit` pass (once the app is scaffolded).
+1. `npm run lint` and `npx tsc --noEmit` pass.
 2. The dash check above passes for every changed prose file.
 3. `git diff --stat` matches the intent of the commit subject.
 
