@@ -7,13 +7,42 @@ import type {
   WalletPnlResponse,
 } from "@/types/market";
 
-const BASE = "https://pro-api.coingecko.com/api/v3";
+const PRO_BASE = "https://pro-api.coingecko.com/api/v3";
+const DEMO_BASE = "https://api.coingecko.com/api/v3";
 
 export class MarketDataError extends Error {
   constructor(message: string) {
     super(message);
     this.name = "MarketDataError";
   }
+}
+
+/**
+ * CoinGecko keys come in two tiers. Pro and Analyst keys hit the pro-api
+ * host with x-cg-pro-api-key. Free demo keys hit the public host with
+ * x-cg-demo-api-key. We try the configured tier and fall back to the demo
+ * host when the API tells us the key is a demo key (error_code 10011).
+ */
+let demoTierDetected = false;
+
+function keyFor(base: string): string {
+  return base === DEMO_BASE ? "x-cg-demo-api-key" : "x-cg-pro-api-key";
+}
+
+async function tryFetch(
+  base: string,
+  key: string,
+  path: string,
+  params: Record<string, string | number>,
+): Promise<Response> {
+  const url = new URL(path, base);
+  for (const [name, value] of Object.entries(params)) {
+    url.searchParams.set(name, String(value));
+  }
+  return fetch(url, {
+    headers: { [keyFor(base)]: key },
+    next: { revalidate: 60 },
+  });
 }
 
 async function cgFetch<T>(
@@ -24,14 +53,24 @@ async function cgFetch<T>(
   if (!key) {
     throw new MarketDataError("COINGECKO_API_KEY is not set");
   }
-  const url = new URL(path, BASE);
-  for (const [name, value] of Object.entries(params ?? {})) {
-    url.searchParams.set(name, String(value));
+
+  const preferred =
+    process.env.COINGECKO_API_BASE === "demo" || demoTierDetected
+      ? DEMO_BASE
+      : PRO_BASE;
+
+  let res = await tryFetch(preferred, key, path, params ?? {});
+
+  if (!res.ok && preferred === PRO_BASE) {
+    const body = (await res.clone().json().catch(() => null)) as {
+      error_code?: number;
+    } | null;
+    if (res.status === 400 && body?.error_code === 10011) {
+      demoTierDetected = true;
+      res = await tryFetch(DEMO_BASE, key, path, params ?? {});
+    }
   }
-  const res = await fetch(url, {
-    headers: { "x-cg-pro-api-key": key },
-    next: { revalidate: 60 },
-  });
+
   if (!res.ok) {
     throw new MarketDataError(`CoinGecko responded with ${res.status}`);
   }
