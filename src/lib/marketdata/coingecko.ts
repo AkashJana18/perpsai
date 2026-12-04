@@ -35,7 +35,7 @@ async function tryFetch(
   path: string,
   params: Record<string, string | number>,
 ): Promise<Response> {
-  const url = new URL(path, base);
+  const url = new URL(path.replace(/^\//, ""), `${base}/`);
   for (const [name, value] of Object.entries(params)) {
     url.searchParams.set(name, String(value));
   }
