@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getStorage } from "@/lib/db/store";
+import { sendTelegram } from "@/lib/alerts/telegram";
 import { decide, type PositionState } from "@/lib/paper/engine";
 import { getSnapshot } from "@/lib/paper/snapshots";
 
@@ -49,7 +50,25 @@ export async function POST() {
       });
     }
 
-    return NextResponse.json({ ticked: made.length, decisions: made });
+    const actions = made.filter(
+      (decision) => decision.action === "ENTER" || decision.action === "EXIT",
+    );
+    let alertsSent = false;
+    if (actions.length > 0) {
+      const lines = actions.map(
+        (decision) =>
+          `${decision.action} ${decision.market} (${decision.size}): ${decision.gate}`,
+      );
+      alertsSent = await sendTelegram(
+        `PerpsAI paper tick\n${lines.join("\n")}`,
+      );
+    }
+
+    return NextResponse.json({
+      ticked: made.length,
+      decisions: made,
+      alertsSent,
+    });
   } catch (err) {
     return NextResponse.json(
       { error: err instanceof Error ? err.message : "internal error" },
