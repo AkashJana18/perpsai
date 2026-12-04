@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardHeader } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { sampleChat } from "@/lib/sample-data";
-import type { AgentReply, Strategy } from "@/types/strategy";
+import type { AgentReply, MarketRequest, Strategy } from "@/types/strategy";
 
 interface ChatEntry {
   id: number;
@@ -14,6 +14,8 @@ interface ChatEntry {
   text: string;
   strategy?: Strategy | null;
   confirmed?: boolean;
+  marketRequest?: MarketRequest | null;
+  marketResult?: { marketPda: string; explorerUrl: string } | null;
 }
 
 const initialEntries: ChatEntry[] = sampleChat.map((message, i) => ({
@@ -106,6 +108,47 @@ function StrategyCard({
   );
 }
 
+function MarketRequestCard({
+  request,
+  result,
+  onConfirm,
+}: {
+  request: MarketRequest;
+  result: { marketPda: string; explorerUrl: string } | null;
+  onConfirm: () => void;
+}) {
+  return (
+    <div className="mt-2.5 rounded-xl border border-line bg-card p-3.5">
+      <div className="flex items-center justify-between gap-2">
+        <span className="font-mono text-[10px] uppercase tracking-wider text-accent">
+          Market request
+        </span>
+        <Badge tone="down">pm-amm devnet</Badge>
+      </div>
+      <div className="mt-2 text-sm font-medium text-white/90">
+        &quot;{request.question}&quot;
+      </div>
+      <div className="mt-1 font-mono text-[11px] text-white/50">
+        {request.durationDays} days, seeded 50/50 with 50 mUSDC
+      </div>
+      {result ? (
+        <a
+          href={result.explorerUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-3 inline-block rounded-[10px] border border-accent/40 bg-accent/10 px-3 py-1.5 font-mono text-xs text-accent hover:bg-accent/15"
+        >
+          live on devnet &rarr;
+        </a>
+      ) : (
+        <Button variant="primary" size="sm" className="mt-3" onClick={onConfirm}>
+          Create on devnet
+        </Button>
+      )}
+    </div>
+  );
+}
+
 export function ChatPanel() {
   const [entries, setEntries] = useState<ChatEntry[]>(initialEntries);
   const [draft, setDraft] = useState("");
@@ -147,6 +190,7 @@ export function ChatPanel() {
           role: "agent",
           text: reply.reply,
           strategy: reply.strategy,
+          marketRequest: reply.marketRequest ?? null,
         },
       ]);
     } catch {
@@ -198,6 +242,49 @@ export function ChatPanel() {
     }
   }
 
+  async function confirmMarket(entryId: number, request: MarketRequest) {
+    try {
+      const res = await fetch("/api/pm-amm/create-market", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          question: request.question,
+          durationDays: request.durationDays,
+        }),
+      });
+      const data = (await res.json()) as
+        | { market?: { marketPda: string; explorerUrl: string } }
+        | { error?: string };
+      if (!res.ok || !("market" in data) || !data.market) {
+        throw new Error("error" in data ? data.error : "market creation failed");
+      }
+      setEntries((current) =>
+        current.map((entry) =>
+          entry.id === entryId
+            ? {
+                ...entry,
+                marketResult: {
+                  marketPda: data.market!.marketPda,
+                  explorerUrl: data.market!.explorerUrl,
+                },
+              }
+            : entry,
+        ),
+      );
+    } catch (err) {
+      setEntries((current) => [
+        ...current,
+        {
+          id: nextId++,
+          role: "agent",
+          text: `Could not create the market: ${
+            err instanceof Error ? err.message : "unknown error"
+          }`,
+        },
+      ]);
+    }
+  }
+
   return (
     <Card className="flex h-full min-h-96 flex-col">
       <CardHeader
@@ -227,6 +314,15 @@ export function ChatPanel() {
                     strategy={entry.strategy}
                     confirmed={Boolean(entry.confirmed)}
                     onConfirm={() => void confirm(entry.id, entry.strategy!)}
+                  />
+                )}
+                {entry.marketRequest && (
+                  <MarketRequestCard
+                    request={entry.marketRequest}
+                    result={entry.marketResult ?? null}
+                    onConfirm={() =>
+                      void confirmMarket(entry.id, entry.marketRequest!)
+                    }
                   />
                 )}
               </div>
