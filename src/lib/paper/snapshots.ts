@@ -1,4 +1,5 @@
 import { coingecko } from "@/lib/marketdata/coingecko";
+import { getFundingRatePercentPerHour } from "@/lib/venues/drift";
 import type { MarketSnapshot } from "@/lib/paper/engine";
 import type { Strategy } from "@/types/strategy";
 
@@ -13,7 +14,7 @@ const MARKET_COIN_IDS: Record<string, string> = {
 };
 
 function lastVolumeUsd(chart: Awaited<ReturnType<typeof coingecko.marketChartRange>>): number | null {
-  const volumes = chart.data?.attributes?.total_volumes;
+  const volumes = chart.total_volumes;
   if (!Array.isArray(volumes) || volumes.length === 0) return null;
   const last = volumes[volumes.length - 1];
   return Array.isArray(last) && last.length > 1 ? last[1] : null;
@@ -25,7 +26,7 @@ async function liveSnapshot(strategy: Strategy): Promise<MarketSnapshot | null> 
 
   try {
     const chart = await coingecko.marketChartRange(coinId, 1);
-    const prices = chart.data?.attributes?.prices;
+    const prices = chart.prices;
     if (!Array.isArray(prices) || prices.length === 0) return null;
     const last = prices[prices.length - 1];
     if (!Array.isArray(last) || last.length < 2) return null;
@@ -34,10 +35,15 @@ async function liveSnapshot(strategy: Strategy): Promise<MarketSnapshot | null> 
     const implied =
       strategy.kind !== "perp" ? price * 100 : null;
 
+    const funding =
+      strategy.kind === "perp"
+        ? await getFundingRatePercentPerHour(strategy.market)
+        : null;
+
     return {
       market: strategy.market,
       price,
-      fundingRatePercent: null,
+      fundingRatePercent: funding,
       volume24hUsd: lastVolumeUsd(chart),
       impliedProbabilityPercent: implied,
       source: "live",

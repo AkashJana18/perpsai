@@ -52,15 +52,9 @@ export interface MarketChartPoint {
 }
 
 export interface MarketChartResponse {
-  data: {
-    id: string;
-    type: string;
-    attributes: {
-      prices: Array<[number, number]>;
-      market_caps: Array<[number, number]>;
-      total_volumes: Array<[number, number]>;
-    };
-  };
+  prices: Array<[number, number]>;
+  market_caps: Array<[number, number]>;
+  total_volumes: Array<[number, number]>;
 }
 
 export interface TrendingCoin {
