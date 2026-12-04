@@ -73,7 +73,7 @@ export default function Home() {
             ))}
           </nav>
           <a
-            href="#how"
+            href="/terminal"
             className="rounded-[10px] bg-button px-4 py-2 text-sm font-medium shadow-hairline transition-colors hover:bg-button-hover"
           >
             Launch app
@@ -106,7 +106,7 @@ export default function Home() {
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
-                href="#how"
+                href="/terminal"
                 className="rounded-[10px] bg-gradient-to-r from-accent to-accent-2 px-5 py-2.5 text-sm font-semibold text-accent-ink transition-opacity hover:opacity-90"
               >
                 Try the paper mode
