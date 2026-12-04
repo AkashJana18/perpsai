@@ -1,12 +1,8 @@
 import { Badge } from "@/components/ui/badge";
-import { Card, CardHeader } from "@/components/ui/card";
 import { ChatPanel } from "@/components/terminal/chat-panel";
 import { DecisionLog } from "@/components/terminal/decision-log";
-import {
-  sampleHoldings,
-  sampleMarkets,
-  samplePortfolio,
-} from "@/lib/sample-data";
+import { PortfolioPanel } from "@/components/terminal/portfolio-panel";
+import { sampleMarkets } from "@/lib/sample-data";
 import type { MarketKind } from "@/lib/sample-data";
 
 const kindBadge: Record<MarketKind, { label: string; tone: "accent" | "up" | "down" }> = {
@@ -56,57 +52,6 @@ function MarketStrip() {
   );
 }
 
-function PortfolioPanel() {
-  return (
-    <Card className="h-full">
-      <CardHeader title="Portfolio" right={<Badge>sample</Badge>} />
-      <div className="flex items-baseline gap-2">
-        <span className="font-mono text-2xl font-semibold tabular-nums">
-          {samplePortfolio.total}
-        </span>
-        <span
-          className={`font-mono text-xs tabular-nums ${
-            samplePortfolio.change24h >= 0 ? "text-up" : "text-down"
-          }`}
-        >
-          {samplePortfolio.change24h >= 0 ? "+" : ""}
-          {samplePortfolio.change24h}%
-        </span>
-      </div>
-      <div className="mt-4 space-y-2">
-        {sampleHoldings.map((holding) => (
-          <div
-            key={holding.symbol}
-            className="flex items-center justify-between rounded-[10px] border border-line bg-card px-3 py-2"
-          >
-            <div>
-              <div className="font-mono text-xs font-medium text-white/80">
-                {holding.symbol}
-              </div>
-              <div className="text-[10px] text-white/40">{holding.note}</div>
-            </div>
-            <div className="text-right">
-              <div className="font-mono text-xs tabular-nums">
-                {holding.value}
-              </div>
-              <div
-                className={`font-mono text-[10px] tabular-nums ${
-                  holding.change24h >= 0 ? "text-up" : "text-down"
-                }`}
-              >
-                {holding.change24h >= 0 ? "+" : ""}
-                {holding.change24h}%
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-      <p className="mt-4 border-t border-line pt-3 font-mono text-[10px] leading-relaxed text-white/30">
-        Data by CoinGecko API. Sample values for demo purposes.
-      </p>
-    </Card>
-  );
-}
 
 export default function TerminalPage() {
   return (
