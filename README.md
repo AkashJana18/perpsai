@@ -16,15 +16,39 @@ Built for the Solana Foundation Perps and Prediction Markets hackathon
 
 ## Stack
 
-Next.js (App Router), TypeScript, Tailwind CSS v4, Privy, CoinGecko Pro
-API, Drift SDK and Data API, PREDICT pm-AMM SDK, Supabase, Telegram.
+Next.js 16 (App Router, Turbopack), TypeScript, Tailwind CSS v4, Privy,
+CoinGecko API, Drift Data API, PREDICT pm-AMM SDK, Supabase, Telegram.
+
+## What works today
+
+- Agent chat: describe a strategy, get a structured strategy card
+  (LLM when keys are set, rule-based fallback otherwise).
+- Paper engine: Run paper tick evaluates entry gates against live
+  CoinGecko data (price, volume) and Drift funding when reachable, and
+  logs every decision with its reasons.
+- pm-AMM: create a prediction market on devnet from chat.
+- Live portfolio: connect a Solana wallet with Privy and see onchain
+  balances and PnL from CoinGecko.
+- Storage: Supabase when configured, in-memory fallback otherwise.
+- Telegram alerts on paper ENTER and EXIT decisions when configured.
 
 ## Getting started
 
-1. `cp .env.example .env.local` and fill in the keys (CoinGecko, LLM
-   provider, Supabase, Privy, Telegram). Never commit keys.
+1. `cp .env.example .env.local` and fill in the keys. See the table below.
 2. `npm install`
 3. `npm run dev`
+
+| Variable | Required | Notes |
+| --- | --- | --- |
+| COINGECKO_API_KEY | yes for live data | Pro or demo tier, auto-detected |
+| NEXT_PUBLIC_PRIVY_APP_ID | for wallet auth | From the Privy dashboard |
+| OPENAI_API_KEY or ANTHROPIC_API_KEY | no | Agent falls back to rule parsing |
+| SUPABASE_URL + SUPABASE_ANON_KEY | no | Falls back to in-memory storage |
+| TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID | no | Paper tick alerts |
+| SOLANA_DEVNET_KEYPAIR_BASE58 | no | pm-AMM builder wallet, auto-generated otherwise |
+
+The pm-AMM builder wallet must hold devnet SOL. Fund it at
+https://faucet.solana.com when prompted (the app prints the address).
 
 ## Rules
 
