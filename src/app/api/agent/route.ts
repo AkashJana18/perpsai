@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { extractStrategy, summarizeStrategy } from "@/lib/agent/extract";
+import { detectMarketRequest } from "@/lib/agent/market-request";
 import type { AgentReply, ChatRequest } from "@/types/strategy";
 
 export async function POST(request: Request) {
@@ -16,6 +17,19 @@ export async function POST(request: Request) {
 
   if (!userMessage) {
     return NextResponse.json({ error: "no user message" }, { status: 400 });
+  }
+
+  const marketRequest = detectMarketRequest(userMessage);
+  if (marketRequest) {
+    const reply: AgentReply = {
+      needsClarification: false,
+      questions: [],
+      strategy: null,
+      source: "fallback",
+      marketRequest,
+      reply: `Market request drafted: "${marketRequest.question}". Creating it on devnet seeds it with 50 mUSDC of liquidity at 50/50 odds.`,
+    };
+    return NextResponse.json(reply);
   }
 
   const { result, source } = await extractStrategy(userMessage);

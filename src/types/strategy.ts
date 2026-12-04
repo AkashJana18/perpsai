@@ -38,9 +38,15 @@ export interface Extraction {
   strategy: Strategy | null;
 }
 
+export interface MarketRequest {
+  question: string;
+  durationDays: number;
+}
+
 export interface AgentReply extends Extraction {
   reply: string;
   source: "llm" | "fallback";
+  marketRequest?: MarketRequest | null;
 }
 
 export interface ChatMessage {
