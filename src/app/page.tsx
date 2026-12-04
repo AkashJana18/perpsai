@@ -1,7 +1,11 @@
 const nav = [
   { label: "Product", href: "#product" },
   { label: "How it works", href: "#how" },
-  { label: "Spec", href: "https://github.com", external: true },
+  {
+    label: "Spec",
+    href: "https://github.com/AkashJana18/perpsai/blob/main/SPEC.md",
+    external: true,
+  },
 ];
 
 const features = [
@@ -112,7 +116,7 @@ export default function Home() {
                 Try the paper mode
               </a>
               <a
-                href="https://github.com"
+                href="https://github.com/AkashJana18/perpsai"
                 className="rounded-[10px] border border-line bg-button px-5 py-2.5 text-sm font-medium text-white/80 shadow-hairline transition-colors hover:bg-button-hover"
               >
                 View source
