@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader } from "@/components/ui/card";
@@ -27,15 +27,30 @@ function timeOf(iso: string): string {
 export function DecisionLog() {
   const [decisions, setDecisions] = useState<DecisionEntry[] | null>(null);
   const [ticking, setTicking] = useState(false);
+  const [autoTick, setAutoTick] = useState(false);
   const [lastTick, setLastTick] = useState<TickResult | null>(null);
 
-  const load = async () => {
+  const load = useCallback(async () => {
     const res = await fetch("/api/decisions");
     if (res.ok) {
       const data = (await res.json()) as { decisions: DecisionEntry[] };
       setDecisions(data.decisions);
     }
-  };
+  }, []);
+
+  const runTick = useCallback(async () => {
+    setTicking(true);
+    try {
+      const res = await fetch("/api/paper/tick", { method: "POST" });
+      if (res.ok) {
+        const data = (await res.json()) as TickResult;
+        setLastTick(data);
+      }
+      await load();
+    } finally {
+      setTicking(false);
+    }
+  }, [load]);
 
   useEffect(() => {
     let cancelled = false;
@@ -54,19 +69,15 @@ export function DecisionLog() {
     };
   }, []);
 
-  async function tick() {
-    setTicking(true);
-    try {
-      const res = await fetch("/api/paper/tick", { method: "POST" });
-      if (res.ok) {
-        const data = (await res.json()) as TickResult;
-        setLastTick(data);
-      }
-      await load();
-    } finally {
-      setTicking(false);
-    }
-  }
+  useEffect(() => {
+    if (!autoTick) return;
+    const interval = setInterval(() => {
+      void runTick();
+    }, 60_000);
+    return () => {
+      clearInterval(interval);
+    };
+  }, [autoTick, runTick]);
 
   const rows = decisions && decisions.length > 0 ? decisions : null;
   const showSample = rows === null;
@@ -92,10 +103,21 @@ export function DecisionLog() {
                 : " (demo data)"}
             </span>
           )}
+          <button
+            type="button"
+            onClick={() => setAutoTick((current) => !current)}
+            className={`rounded-[10px] border px-3 py-1.5 font-mono text-xs transition-colors ${
+              autoTick
+                ? "border-accent/40 bg-accent/10 text-accent"
+                : "border-line text-white/50 hover:text-white"
+            }`}
+          >
+            auto: {autoTick ? "on" : "off"}
+          </button>
           <Button
             variant="primary"
             size="sm"
-            onClick={() => void tick()}
+            onClick={() => void runTick()}
             disabled={ticking}
           >
             {ticking ? "ticking..." : "Run paper tick"}
