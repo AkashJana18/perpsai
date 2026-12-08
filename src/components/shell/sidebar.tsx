@@ -84,11 +84,6 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
             </p>
           </div>
         )}
-        {!collapsed && (
-          <p className="mt-3 px-1 font-mono text-[10px] leading-relaxed text-white/30">
-            Data by CoinGecko API
-          </p>
-        )}
         <button
           type="button"
           onClick={onToggle}

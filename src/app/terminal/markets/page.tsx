@@ -91,8 +91,8 @@ export default function MarketsPage() {
           </table>
         </div>
         <p className="border-t border-line px-5 py-3 font-mono text-[10px] text-white/30">
-          Data by CoinGecko API. Phoenix market data where reachable, demo
-          data otherwise, always labeled.
+          Phoenix market data where reachable, demo data otherwise, always
+          labeled.
         </p>
       </Card>
     </div>

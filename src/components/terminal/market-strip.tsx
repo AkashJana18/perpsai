@@ -180,9 +180,6 @@ export function MarketStrip() {
           footer="implied 61%"
         />
       </div>
-      <p className="mt-2 font-mono text-[10px] text-white/30">
-        Data by CoinGecko API.
-      </p>
     </div>
   );
 }

@@ -156,9 +156,8 @@ function LivePortfolio({ address }: { address: string }) {
           </p>
         )}
       </div>
-      <p className="mt-4 border-t border-line pt-3 font-mono text-[10px] leading-relaxed text-white/30">
-        Data by CoinGecko API. {address.slice(0, 6)}...
-        {address.slice(-4)}
+      <p className="mt-4 border-t border-line pt-3 font-mono text-[10px] text-white/30">
+        {address.slice(0, 6)}...{address.slice(-4)}
       </p>
     </Card>
   );
@@ -210,7 +209,7 @@ function SamplePortfolio() {
         ))}
       </div>
       <p className="mt-4 border-t border-line pt-3 font-mono text-[10px] leading-relaxed text-white/30">
-        Connect your wallet for live onchain data. Data by CoinGecko API.
+        Connect your wallet for live onchain data.
       </p>
     </Card>
   );

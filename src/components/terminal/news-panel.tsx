@@ -62,9 +62,6 @@ export function NewsPanel() {
           loading trending markets...
         </p>
       )}
-      <p className="mt-4 border-t border-line pt-3 font-mono text-[10px] leading-relaxed text-white/30">
-        Data by CoinGecko API.
-      </p>
     </Card>
   );
 }
