@@ -66,9 +66,9 @@ print('FOUND:', bad) if bad else print('clean')
 
 ## Data attribution
 
-Any screen or element showing CoinGecko data must display
-"Data by CoinGecko API" with a link to the attribution guide. This is a
-hackathon rule, not a nicety.
+The landing page and README credit CoinGecko. In-app screens do not need a
+repeated attribution line. Keep the landing credit as
+"Data by CoinGecko API" with a link to the attribution guide.
 
 ## Scope guardrails
 

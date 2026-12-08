@@ -43,7 +43,8 @@ Validation, in order of strength:
 
 - Ship a working end-to-end loop: chat -> strategy -> paper bot -> decision
   log -> devnet live execution, before Dec 7.
-- Use CoinGecko API as the market data brain and credit it on every screen.
+- Use CoinGecko API as the market data brain and credit it on the landing
+  page and README.
 - Use Solana execution surfaces (Phoenix perps, PREDICT
   pm-AMM) for paper and devnet live modes.
 - Look and feel as professional as Trenchers.ai on day one.
@@ -103,7 +104,7 @@ wallet and basic trading vocabulary. Fiat on-ramps are out of scope.
 - Decision log with per-trade reasons and source-cited numbers.
 - One live devnet execution: create a market through the PREDICT pm-AMM.
 - Landing page with pitch, live demo link, and attribution footer.
-- "Data by CoinGecko API" attribution wherever CoinGecko data appears.
+- "Data by CoinGecko API" credit on the landing page and README.
 
 ### P1 (by Dec 14, Long Tail submission)
 
@@ -204,8 +205,8 @@ LLM flow for chat:
   /top_traders (prediction and perp context)
 - /onchain/pools/megafilter (liquidity checks)
 
-Rules: keys live only in env; attribution "Data by CoinGecko API" on every
-surface showing their data; no leaked keys, ever.
+Rules: keys live only in env; credit CoinGecko on the landing page and
+README; no leaked keys, ever.
 
 ## 11. Design system
 

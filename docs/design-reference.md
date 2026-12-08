@@ -90,4 +90,5 @@ a container shape that competes with the chart.
 - Own chat bubble: green gradient with ink text; agent bubble stays the
   neutral badge tone.
 - Active nav: green dot with an ember pulse.
-- Attribution: CoinGecko green dot before "Data by CoinGecko API".
+- Attribution: CoinGecko green dot before "Data by CoinGecko API" on the
+  landing page only.

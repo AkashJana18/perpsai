@@ -55,6 +55,6 @@ https://faucet.solana.com when prompted (the app prints the address).
 ## Rules
 
 - Conventional Commits, atomic and modular (see AGENTS.md).
-- Credit "Data by CoinGecko API" wherever CoinGecko data appears.
+- Credit "Data by CoinGecko API" on the landing page and in this README.
 - Paper and devnet only during the hackathon. No custody, no mainnet
   live trading, no financial advice.
