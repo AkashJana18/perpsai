@@ -12,7 +12,7 @@ export default function TerminalPage() {
         <div className="lg:col-span-2">
           <ChatPanel />
         </div>
-        <div className="space-y-4">
+        <div className="flex flex-col gap-4">
           <PortfolioPanel />
           <NewsPanel />
         </div>

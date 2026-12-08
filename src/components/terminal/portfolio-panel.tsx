@@ -89,7 +89,7 @@ function LivePortfolio({ address }: { address: string }) {
 
   if (failed) {
     return (
-      <Card className="h-full">
+      <Card>
         <CardHeader title="Portfolio" right={<Badge tone="down">live</Badge>} />
         <p className="text-sm text-white/60">
           Could not load onchain portfolio for this wallet yet.
@@ -101,7 +101,7 @@ function LivePortfolio({ address }: { address: string }) {
 
   if (!data) {
     return (
-      <Card className="h-full">
+      <Card>
         <CardHeader title="Portfolio" right={<Badge tone="accent">live</Badge>} />
         <p className="font-mono text-xs text-white/40">
           loading onchain portfolio...
@@ -123,7 +123,7 @@ function LivePortfolio({ address }: { address: string }) {
     "$0.00";
 
   return (
-    <Card className="h-full">
+    <Card>
       <CardHeader title="Portfolio" right={<Badge tone="up">live</Badge>} />
       <div className="flex items-baseline gap-2">
         <span className="font-mono text-2xl font-semibold tabular-nums">
@@ -158,7 +158,7 @@ function LivePortfolio({ address }: { address: string }) {
 
 function SamplePortfolio() {
   return (
-    <Card className="h-full">
+    <Card>
       <CardHeader title="Portfolio" right={<Badge>sample</Badge>} />
       <div className="flex items-baseline gap-2">
         <span className="font-mono text-2xl font-semibold tabular-nums">

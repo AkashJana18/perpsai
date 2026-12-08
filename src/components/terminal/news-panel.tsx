@@ -30,7 +30,7 @@ export function NewsPanel() {
   }, []);
 
   return (
-    <Card className="h-full">
+    <Card>
       <CardHeader
         title="Trending"
         right={trending ? <Badge tone="up">live</Badge> : <Badge>sample</Badge>}
