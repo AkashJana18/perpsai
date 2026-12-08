@@ -103,11 +103,39 @@ export function formatGate(gate: Strategy["entryGates"][number]): string {
   return parts.join(" ");
 }
 
-export function formatGateEvaluation(evaluation: GateEvaluation): string {
-  if (evaluation.metricValue === null) {
-    return `${evaluation.metric.replaceAll("_", " ")} data unavailable`;
+function formatMetricValue(metric: string, value: number): string {
+  if (metric === "volume_24h_usd" || metric === "depth_usd") {
+    return `$${new Intl.NumberFormat("en-US", {
+      notation: "compact",
+      maximumFractionDigits: 2,
+    }).format(value)}`;
   }
-  return `${evaluation.metric.replaceAll("_", " ")} ${evaluation.metricValue} ${evaluation.operator} ${evaluation.value}`;
+  if (metric === "funding_rate_percent") {
+    return `${Number(value.toPrecision(3))}%`;
+  }
+  if (metric === "spread_bps") {
+    return `${Number(value.toFixed(2))} bps`;
+  }
+  if (metric === "implied_probability_percent") {
+    return `${Number(value.toFixed(1))}%`;
+  }
+  if (metric === "price_usd") {
+    return `$${value.toLocaleString("en-US", {
+      maximumFractionDigits: 2,
+    })}`;
+  }
+  return String(value);
+}
+
+export function formatGateEvaluation(evaluation: GateEvaluation): string {
+  const label = evaluation.metric
+    .replace(/_(percent|usd|bps)$/, "")
+    .replaceAll("_", " ");
+
+  if (evaluation.metricValue === null) {
+    return `${label} data unavailable`;
+  }
+  return `${label} ${formatMetricValue(evaluation.metric, evaluation.metricValue)} ${evaluation.operator} ${formatMetricValue(evaluation.metric, evaluation.value)}`;
 }
 
 export function pnlPercent(position: PositionState, price: number): number {
