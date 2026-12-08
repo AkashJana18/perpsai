@@ -45,11 +45,14 @@ alter table paper_positions enable row level security;
 
 -- Hackathon demo policy: anyone with the anon key can read and write.
 -- Tighten before mainnet live trading.
+drop policy if exists "strategies open" on strategies;
 create policy "strategies open" on strategies
   for all using (true) with check (true);
 
+drop policy if exists "decisions open" on decisions;
 create policy "decisions open" on decisions
   for all using (true) with check (true);
 
+drop policy if exists "paper positions open" on paper_positions;
 create policy "paper positions open" on paper_positions
   for all using (true) with check (true);
