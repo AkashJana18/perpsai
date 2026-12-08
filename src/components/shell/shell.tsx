@@ -12,14 +12,14 @@ function AmbientGlow() {
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(720px 480px at 12% -12%, rgba(141,198,63,0.12), transparent 65%), radial-gradient(640px 460px at 96% 112%, rgba(0,147,218,0.14), transparent 65%), radial-gradient(420px 320px at 78% 28%, rgba(184,233,134,0.05), transparent 70%)",
+            "radial-gradient(ellipse 130% 85% at 50% -15%, rgba(0,0,0,0.5) 0%, transparent 58%), radial-gradient(720px 480px at 12% -12%, rgba(217,164,65,0.10), transparent 65%), radial-gradient(640px 460px at 96% 112%, rgba(143,106,30,0.13), transparent 65%), radial-gradient(420px 320px at 78% 28%, rgba(242,199,110,0.05), transparent 70%)",
         }}
       />
       <div
         className="absolute inset-0 opacity-50"
         style={{
           backgroundImage:
-            "linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)",
+            "linear-gradient(rgba(255,255,255,0.028) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.028) 1px, transparent 1px)",
           backgroundSize: "56px 56px",
           maskImage: "linear-gradient(#000 40%, transparent)",
           WebkitMaskImage: "linear-gradient(#000 40%, transparent)",

@@ -22,10 +22,12 @@ export function Sidebar() {
   return (
     <aside className="fixed inset-y-0 left-0 z-40 hidden w-56 flex-col border-r border-line bg-page lg:flex">
       <div className="flex h-16 items-center gap-2.5 border-b border-line px-5">
-        <span className="grid size-7 place-items-center rounded-[10px] bg-gradient-to-br from-accent to-accent-2 font-mono text-sm font-bold text-accent-ink shadow-glow-soft">
+        <span className="grid size-7 place-items-center rounded-full bg-gradient-to-br from-accent-2 to-accent-deep font-display text-sm font-semibold text-accent-ink shadow-glow-soft">
           P
         </span>
-        <span className="font-semibold tracking-tight">PerpsAI</span>
+        <span className="font-display text-lg font-semibold tracking-tight">
+          PerpsAI
+        </span>
         <span className="ml-auto rounded-full border border-line bg-badge px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-white/40">
           beta
         </span>
@@ -50,7 +52,7 @@ export function Sidebar() {
               <item.icon className="size-4" />
               {item.label}
               {active && (
-                <span className="ml-auto size-1.5 rounded-full bg-accent shadow-[0_0_10px_2px_rgba(141,198,63,0.45)]" />
+                <span className="ml-auto size-1.5 animate-ember rounded-full bg-accent shadow-[0_0_10px_2px_rgba(217,164,65,0.45)]" />
               )}
             </Link>
           );

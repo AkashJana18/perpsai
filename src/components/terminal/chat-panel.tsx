@@ -303,7 +303,7 @@ export function ChatPanel() {
                 <div
                   className={`rounded-xl px-3.5 py-2.5 text-sm leading-relaxed ${
                     own
-                      ? "rounded-br-md bg-gradient-to-br from-accent to-accent-2 text-accent-ink shadow-glow-soft"
+                      ? "rounded-br-md bg-gradient-to-br from-accent-2 via-accent to-accent-deep text-accent-ink shadow-glow-soft"
                       : "rounded-bl-md bg-badge text-white/80"
                   }`}
                 >
