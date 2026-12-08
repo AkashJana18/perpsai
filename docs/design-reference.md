@@ -48,12 +48,18 @@ Keep: the neutral scale above, Geist and Geist Mono, 10px base radius,
 hairline inset shadows, PnL green and red, dense terminal tables, bottom
 tab nav on mobile.
 
-Change: brand accent to the Solana gradient. Primary accent `#14F195`
-(Solana green), secondary `#9945FF` (Solana purple), used in the logo,
-active states, focus rings, and the own-chat bubble gradient
-(`linear-gradient(135deg, #14F195, #9945FF)`). Up and down PnL colors stay
-as Trenchers uses them (`#2fe0a4` / `#ec397a`) so trader eyes read the
-screen instantly.
+Change (updated 2026-12-08): brand accent moved from the Solana gradient to
+the CoinGecko palette at the user's request. Primary accent `#8DC63F`
+(CoinGecko green), secondary `#0093DA` (CoinGecko blue), highlight
+`#B8E986`. White text sits on the accent gradient.
+
+Glow language: Trenchers uses ambient radial washes and soft edge
+highlights instead of hard drop shadows. PerpsAI applies the same: fixed
+ambient radial washes in green and blue behind the terminal shell, a
+56px grid fading out at 40 percent, glow shadows on the logo marks,
+primary buttons, chat bubbles, and hover states on cards
+(`shadow-glow`, `shadow-glow-soft` tokens). Up and down PnL colors stay
+as Trenchers uses them (`#2fe0a4` / `#ec397a`).
 
 ## Component recipes
 
