@@ -1,33 +1,40 @@
 @import "tailwindcss";
 
 /*
- * PerpsAI design tokens.
- * Neutral scale adapted from trenchers.ai (see docs/design-reference.md).
- * Accent swapped to the Solana gradient.
+ * PerpsAI design system v3 "Mythos".
+ * Ink-black canvas, antique gold accent, ember glows, and Fable's
+ * three-register typography (serif display, sans body, mono data).
+ * Neutral scale and beam language adapted from trenchers.ai (see
+ * docs/design-reference.md, REA evidence dated 2026-12-08).
  */
 
 @theme {
-  /* neutral terminal scale */
-  --color-page-bg: #0f0f0f;
-  --color-page: #171717;
-  --color-panel: #151515;
-  --color-card: #0d0d0d;
-  --color-button: #1a1a1a;
-  --color-button-darkest: #101010;
-  --color-button-hover: #252525;
-  --color-badge: #232323;
-  --color-popup: #1b1b1b;
-  --color-drawer: #1c1c1c;
-  --color-input: #282828;
-  --color-divider: #303030;
-  --color-line: #ffffff1a;
-  --color-line-strong: #ffffff2e;
+  /* ink base */
+  --color-page-bg: #08080a;
+  --color-page: #0f0f10;
+  --color-panel: #121214;
+  --color-card: #0c0c0e;
+  --color-button: #1a1a1c;
+  --color-button-darkest: #101012;
+  --color-button-hover: #252527;
+  --color-badge: #232326;
+  --color-popup: #1b1b1d;
+  --color-drawer: #1c1c1e;
+  --color-input: #28282a;
+  --color-divider: #303032;
+  --color-line: #ffffff14;
+  --color-line-strong: #ffffff2b;
 
-  /* brand accent: coingecko palette */
-  --color-accent: #8dc63f;
-  --color-accent-2: #0093da;
-  --color-accent-ink: #ffffff;
-  --color-accent-glow: #b8e986;
+  /* mythic gold accent */
+  --color-accent: #d9a441;
+  --color-accent-2: #f2c76e;
+  --color-accent-highlight: #f7e3b8;
+  --color-accent-deep: #8f6a1e;
+  --color-accent-ink: #120b02;
+
+  /* coin gecko brand, reserved for attribution */
+  --color-cg-green: #8dc63f;
+  --color-cg-blue: #0093da;
 
   /* pnl semantics (trenchers) */
   --color-up: #2fe0a4;
@@ -40,19 +47,23 @@
   --radius-2xl: 20px;
 
   /* hairline depth instead of drop shadows */
-  --shadow-hairline: inset 0 -0.5px 0 #505050, inset 0 0.5px 0 #404040,
-    0 0.5px 0 rgb(255 255 255 / 0.2);
-  --shadow-badge: 0 0.5px 0 rgb(255 255 255 / 0.08);
+  --shadow-hairline: inset 0 -0.5px 0 #505052, inset 0 0.5px 0 #404042,
+    0 0.5px 0 rgb(255 255 255 / 0.16);
+  --shadow-badge: 0 0.5px 0 rgb(255 255 255 / 0.07);
   --shadow-panel: inset 0 1px 0 rgb(255 255 255 / 0.04);
-  --shadow-glow: 0 0 24px rgb(141 198 63 / 0.28), 0 0 64px rgb(0 147 218 / 0.16);
-  --shadow-glow-soft: 0 0 40px rgb(141 198 63 / 0.1),
-    0 0 80px rgb(0 147 218 / 0.07);
+  --shadow-glow: 0 0 26px rgb(217 164 65 / 0.3), 0 0 70px rgb(242 199 110 / 0.14);
+  --shadow-glow-soft: 0 0 40px rgb(217 164 65 / 0.1),
+    0 0 90px rgb(143 106 30 / 0.08);
+
+  --animate-beam: beam-sweep 9s ease-in-out infinite;
+  --animate-ember: ember-pulse 7s ease-in-out infinite;
 }
 
 @theme inline {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo,
     monospace;
+  --font-display: var(--font-cormorant), "Georgia", serif;
 }
 
 @layer base {
@@ -61,7 +72,7 @@
   }
 
   body {
-    @apply bg-page-bg text-white font-sans antialiased;
+    @apply bg-page-bg font-sans text-white antialiased;
     text-rendering: optimizeLegibility;
   }
 
@@ -74,20 +85,78 @@
   }
 }
 
+@utility text-gradient-gold {
+  background: linear-gradient(
+    100deg,
+    #f7e3b8 0%,
+    #f2c76e 38%,
+    #d9a441 72%,
+    #a8791f 100%
+  );
+  background-clip: text;
+  color: transparent;
+}
+
 @utility text-gradient-accent {
-  background: linear-gradient(100deg, #b8e986 0%, #8dc63f 45%, #0093da 100%);
+  background: linear-gradient(
+    100deg,
+    #f7e3b8 0%,
+    #f2c76e 38%,
+    #d9a441 72%,
+    #a8791f 100%
+  );
   background-clip: text;
   color: transparent;
 }
 
 @utility glow-accent {
-  box-shadow: 0 0 24px rgb(141 198 63 / 0.28), 0 0 64px rgb(0 147 218 / 0.16);
+  box-shadow: 0 0 26px rgb(217 164 65 / 0.3), 0 0 70px rgb(242 199 110 / 0.14);
 }
 
 @utility glow-soft {
-  box-shadow: 0 0 40px rgb(141 198 63 / 0.1), 0 0 80px rgb(0 147 218 / 0.07);
+  box-shadow: 0 0 40px rgb(217 164 65 / 0.1), 0 0 90px rgb(143 106 30 / 0.08);
 }
 
 @utility tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* animated gold beam: trenchers' signature hue-shifting light sweep */
+@keyframes beam-sweep {
+  0%,
+  100% {
+    transform: translateX(-70%) skewX(-18deg);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateX(70%) skewX(-18deg);
+    opacity: 1;
+  }
+}
+
+@keyframes ember-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@utility beam-gold {
+  position: absolute;
+  inset: -40% auto;
+  width: 38%;
+  filter: blur(24px);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(242 199 110 / 0.32),
+    rgb(217 164 65 / 0.42),
+    rgb(242 199 110 / 0.32),
+    transparent
+  );
+  animation: beam-sweep 9s ease-in-out infinite;
+  pointer-events: none;
 }
