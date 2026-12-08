@@ -32,6 +32,9 @@ CoinGecko API, Phoenix perps data, PREDICT pm-AMM SDK, Supabase, Telegram.
 - Live portfolio: connect your Solana wallet (Solflare, Phantom, or any
   installed extension) and see onchain balances and PnL from CoinGecko.
 - Storage: Supabase when configured, in-memory fallback otherwise.
+- Paper ticks: run manually from the terminal, or on a one minute
+  schedule through Supabase pg_cron. Positions persist in Postgres, so
+  serverless restarts do not reset the bot.
 - Telegram alerts on paper ENTER and EXIT decisions when configured.
 
 ## Getting started
@@ -46,11 +49,25 @@ CoinGecko API, Phoenix perps data, PREDICT pm-AMM SDK, Supabase, Telegram.
 | NEXT_PUBLIC_SOLANA_RPC_URL | no | Defaults to mainnet-beta public RPC |
 | OPENAI_API_KEY + OPENAI_BASE_URL | no | Any OpenAI-compatible API works, Groq free tier included. Agent falls back to rule parsing without it |
 | SUPABASE_URL + SUPABASE_ANON_KEY | no | Falls back to in-memory storage |
+| CRON_SECRET | no | Guards the scheduled GET /api/paper/tick endpoint |
 | TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID | no | Paper tick alerts |
 | SOLANA_DEVNET_KEYPAIR_BASE58 | no | pm-AMM builder wallet, auto-generated otherwise |
 
 The pm-AMM builder wallet must hold devnet SOL. Fund it at
 https://faucet.solana.com when prompted (the app prints the address).
+
+## Paper ticks
+
+The manual "Run paper tick" button always works. To tick without an open
+browser tab, set `CRON_SECRET` in Vercel, run
+`src/lib/db/schema.sql` in Supabase, then run `docs/paper-tick-cron.sql`
+with your app URL and secret. Supabase pg_cron calls the endpoint every
+minute. Vercel Hobby only supports daily crons, so do not use a
+`vercel.json` cron on Hobby. On Pro, a `*/1 * * * *` Vercel cron works
+instead.
+
+Every tick reads paper positions from Supabase and writes decisions back,
+so a cold start cannot double-enter a trade.
 
 ## Rules
 
