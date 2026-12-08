@@ -1,0 +1,36 @@
+name: paper-tick
+
+on:
+  schedule:
+    # Every 5 minutes. GitHub is the scheduler because the Vercel Hobby
+    # plan only allows daily cron jobs.
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: paper-tick
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Tick the paper engine
+        env:
+          TICK_URL: https://perpsai.solanaconsensuslab.com/api/paper/tick
+          CRON_SECRET: ${{ secrets.PERPSAI_CRON_SECRET }}
+        run: |
+          if [ -z "$CRON_SECRET" ]; then
+            echo "PERPSAI_CRON_SECRET repository secret is not set"
+            exit 1
+          fi
+          status=$(curl -sS -o response.json -w "%{http_code}" \
+            -H "Authorization: Bearer $CRON_SECRET" \
+            "$TICK_URL")
+          cat response.json
+          echo
+          if [ "$status" -ge 300 ]; then
+            echo "tick failed with HTTP $status"
+            exit 1
+          fi

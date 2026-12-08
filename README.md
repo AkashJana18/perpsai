@@ -58,13 +58,17 @@ https://faucet.solana.com when prompted (the app prints the address).
 
 ## Paper ticks
 
-The manual "Run paper tick" button always works. To tick without an open
-browser tab, set `CRON_SECRET` in Vercel, run
-`src/lib/db/schema.sql` in Supabase, then run `docs/paper-tick-cron.sql`
-with your app URL and secret. Supabase pg_cron calls the endpoint every
-minute. Vercel Hobby only supports daily crons, so do not use a
-`vercel.json` cron on Hobby. On Pro, a `*/1 * * * *` Vercel cron works
-instead.
+The manual "Run paper tick" button always works. For hands-free ticks,
+`.github/workflows/paper-tick.yml` calls `GET /api/paper/tick` every 5
+minutes through GitHub Actions. It sends the `PERPSAI_CRON_SECRET`
+repository secret as an Authorization bearer. Create that secret from the
+same value as `CRON_SECRET` in Vercel. Run the workflow once by hand from
+the Actions tab to confirm it. Vercel Hobby only supports daily crons, so
+do not add a `vercel.json` cron on Hobby.
+
+Supabase pg_cron is an optional in-database alternative. Do not enable
+both at the same time or the engine ticks twice. See
+`docs/paper-tick-cron.sql` if you prefer it.
 
 Every tick reads paper positions from Supabase and writes decisions back,
 so a cold start cannot double-enter a trade.
