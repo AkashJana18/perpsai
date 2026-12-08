@@ -83,7 +83,7 @@ export function DecisionLog() {
   const showSample = rows === null;
 
   return (
-    <Card padded={false}>
+    <Card padded={false} className="overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-3 px-5 pt-5">
         <CardHeader
           title="Decision log"
@@ -125,14 +125,14 @@ export function DecisionLog() {
         </div>
       </div>
       <div className="mt-2 overflow-x-auto">
-        <table className="w-full min-w-150 text-left">
+        <table className="w-full text-left">
           <thead>
             <tr className="border-b border-line font-mono text-[10px] uppercase tracking-wider text-white/40">
-              <th className="px-5 py-2 font-medium">Time</th>
-              <th className="px-5 py-2 font-medium">Market</th>
-              <th className="px-5 py-2 font-medium">Decision</th>
-              <th className="px-5 py-2 font-medium">Size</th>
-              <th className="px-5 py-2 font-medium">Trigger</th>
+              <th className="whitespace-nowrap px-5 py-2 font-medium">Time</th>
+              <th className="whitespace-nowrap px-5 py-2 font-medium">Market</th>
+              <th className="whitespace-nowrap px-5 py-2 font-medium">Decision</th>
+              <th className="whitespace-nowrap px-5 py-2 font-medium">Size</th>
+              <th className="whitespace-nowrap px-5 py-2 font-medium">Trigger</th>
             </tr>
           </thead>
           <tbody>
@@ -141,15 +141,21 @@ export function DecisionLog() {
                 key={i}
                 className="border-b border-line/50 font-mono text-xs tabular-nums last:border-0"
               >
-                <td className="px-5 py-3 text-white/40">
+                <td className="whitespace-nowrap px-5 py-3 text-white/40">
                   {"createdAt" in row ? timeOf(row.createdAt) : row.time}
                 </td>
-                <td className="px-5 py-3 text-white/80">{row.market}</td>
-                <td className="px-5 py-3">
+                <td className="whitespace-nowrap px-5 py-3 text-white/80">
+                  {row.market}
+                </td>
+                <td className="whitespace-nowrap px-5 py-3">
                   <Badge tone={actionTone[row.action]}>{row.action}</Badge>
                 </td>
-                <td className="px-5 py-3 text-white/60">{row.size}</td>
-                <td className="px-5 py-3 text-white/50">{row.gate}</td>
+                <td className="whitespace-nowrap px-5 py-3 text-white/60">
+                  {row.size}
+                </td>
+                <td className="max-w-80 truncate whitespace-nowrap px-5 py-3 text-white/50">
+                  {row.gate}
+                </td>
               </tr>
             ))}
           </tbody>

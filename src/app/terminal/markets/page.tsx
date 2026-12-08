@@ -57,17 +57,17 @@ export default function MarketsPage() {
         ))}
       </div>
 
-      <Card padded={false}>
+      <Card padded={false} className="overflow-hidden">
         <div className="px-5 pt-5">
           <CardHeader title="Gate metrics" right={<Badge>v1</Badge>} />
         </div>
         <div className="mt-2 overflow-x-auto">
-          <table className="w-full min-w-120 text-left">
+          <table className="w-full text-left">
             <thead>
               <tr className="border-b border-line font-mono text-[10px] uppercase tracking-wider text-white/40">
-                <th className="px-5 py-2 font-medium">Metric</th>
-                <th className="px-5 py-2 font-medium">Used for</th>
-                <th className="px-5 py-2 font-medium">Source</th>
+                <th className="whitespace-nowrap px-5 py-2 font-medium">Metric</th>
+                <th className="whitespace-nowrap px-5 py-2 font-medium">Used for</th>
+                <th className="whitespace-nowrap px-5 py-2 font-medium">Source</th>
               </tr>
             </thead>
             <tbody>
@@ -76,9 +76,15 @@ export default function MarketsPage() {
                   key={metric}
                   className="border-b border-line/50 font-mono text-xs last:border-0"
                 >
-                  <td className="px-5 py-3 text-white/80">{metric}</td>
-                  <td className="px-5 py-3 text-white/60">{use}</td>
-                  <td className="px-5 py-3 text-white/50">{source}</td>
+                  <td className="whitespace-nowrap px-5 py-3 text-white/80">
+                    {metric}
+                  </td>
+                  <td className="whitespace-nowrap px-5 py-3 text-white/60">
+                    {use}
+                  </td>
+                  <td className="whitespace-nowrap px-5 py-3 text-white/50">
+                    {source}
+                  </td>
                 </tr>
               ))}
             </tbody>
