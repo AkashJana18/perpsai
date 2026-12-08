@@ -1,77 +1,72 @@
-# Design reference: professional terminal aesthetic
+# Design reference: mythic terminal aesthetic (v3)
 
-Source: Trenchers.ai public CSS bundle
-(https://trenchers.ai/assets/index-CgYt6pRS.css), retrieved 2026-12-02 for
-design reference. Values below are lifted from that bundle and adapted for
-PerpsAI. PerpsAI keeps the neutral system and changes only the accent.
+Sources and evidence:
 
-## Evidence: extracted tokens from the Trenchers bundle
+- Trenchers.ai public CSS bundle, broken down with REA browser capture on
+  2026-12-08 (files: assets/boot-core-BkN7V8Px.css and
+  assets/landing-page-ExtK3zCR.css). Copies retained under .data/design
+  (gitignored).
+- Fable's editorial design system (fable.co analysis): three-register
+  typography, serif display with one italic emphasis word, stadium-pill
+  CTAs, mono micro-cap eyebrows.
+- Mythcore/dark-fantasy principles: ink darkness as foundation, antique
+  gold with restraint, earned luminance, ember glows, vignettes.
 
-Neutral scale (near-black hierarchy):
+## Evidence: tokens from the Trenchers bundle (2026-12-08)
 
-- page bg `#0f0f0f`, page `#171717`, panel `#151515`, card inner `#0d0d0d`
-- button dark `#1a1a1a`, button darkest `#101010`, button hover `#252525`
-- badge `#232323`, menu popup `#1b1b1b`, drawer `#1c1c1c`, input `#282828`
-- table divider `#303030`, row divider inset hairlines `#505050` / `#404040`
+Neutral scale:
 
-Semantic:
+- page base #0a0a0a, terminal bg #0f1010, badge #232323, button #1a1a1a
+  and #101010, hover #252525, input #282828, drawer #1c1c1c, popup #1b1b1b
+- table divider #303030, hairlines #505050 and #404040 inset
+- accent #ff0751 with highlight #ff85a9, blue accents #07f and #6af
+- PnL up #2fe0a4, down #ec397a
+- landing: near-black site base with a soft radial overlay ellipse from
+  the top center, terminal panels on #0f1010
+- signature motion: animated beams (blurred, hue-shifting light sweeps)
+  driven by --beam-* variables and keyframes
 
-- Trenchers accent `#ff0751`, accent highlight `#ff85a9`
-- PnL up `#2fe0a4`, PnL down `#ec397a`
-- dash accent blue `#07f`, soft `#6af`; social indigo `#4d68ff`
-- own chat bubble gradient `linear-gradient(#07f, #003faf)`, other bubble
-  `#232323`
+## PerpsAI v3: Mythos
 
-Typography:
+Keep: the neutral hairline system above (deepened one step to ink),
+Geist and Geist Mono with tabular numerals, PnL green and red, 10px radii
+inside the terminal, dense tables, bottom tab nav, ambient glows and the
+beam sweep motion language.
 
-- Geist for UI, Geist Mono for numbers, with tabular numerals
-- letter-spacing tightened on headings (`-.025em` tracking-tight)
-- compact sizes: 12px base labels, 13-14px rows, 10-11px meta
+Change: the brand accent is now antique gold. Primary #d9a441, bright
+#f2c76e, highlight #f7e3b8, deep #8f6a1e. Dark ink #120b02 sits on gold.
+CoinGecko green #8dc63f and blue #0093da are reserved for attribution and
+data credit, never for brand chrome.
 
-Shape and depth:
+Typography (Fable's three registers):
 
-- base radius 10px (`--radius-md: .625rem`), larger radii 12-16px
-- hairline inset shadows instead of drop shadows:
-  `0 .5px 0 #fff3`, inset `0 -.5px #505050`, inset `0 .5px #404040`
-- glass buttons with edge shadows; dividers as 1px inset lines
-- dark theme with layered greys, never flat black on white borders
+- Display: Cormorant Garamond (400, 500, 600 plus italics) for headlines,
+  brand marks, and page titles. Landing headline sets one word in italic
+  as the emotional beat.
+- Body and UI: Geist.
+- Mono: Geist Mono for all numbers, eyebrows, and labels in uppercase
+  micro-caps, tracking 0.15em to 0.2em.
 
-Layout:
+Light and depth:
 
-- terminal-first density: sticky headers, dense tables, fixed trade bar
-- mobile-first PWA with bottom tab nav (3.5rem) and safe-area insets
-- desktop gets a left rail plus panels; mobile collapses to tabs
-
-## PerpsAI adaptation
-
-Keep: the neutral scale above, Geist and Geist Mono, 10px base radius,
-hairline inset shadows, PnL green and red, dense terminal tables, bottom
-tab nav on mobile.
-
-Change (updated 2026-12-08): brand accent moved from the Solana gradient to
-the CoinGecko palette at the user's request. Primary accent `#8DC63F`
-(CoinGecko green), secondary `#0093DA` (CoinGecko blue), highlight
-`#B8E986`. White text sits on the accent gradient.
-
-Glow language: Trenchers uses ambient radial washes and soft edge
-highlights instead of hard drop shadows. PerpsAI applies the same: fixed
-ambient radial washes in green and blue behind the terminal shell, a
-56px grid fading out at 40 percent, glow shadows on the logo marks,
-primary buttons, chat bubbles, and hover states on cards
-(`shadow-glow`, `shadow-glow-soft` tokens). Up and down PnL colors stay
-as Trenchers uses them (`#2fe0a4` / `#ec397a`).
+- Page canvas is ink #08080a with a top-centered vignette, gold ember
+  radial glows at the corners, and a faint 56px grid fading at 40 to 45
+  percent.
+- Gold appears sparingly: gradient headlines, the beam sweep, glowing
+  dots, card hover borders, primary CTAs. Secondary surfaces stay
+  near-black with hairline edges.
+- Landing CTAs are stadium pills (Fable). Terminal controls keep the
+  10px radius for density.
 
 ## Component recipes
 
-- Button: dark surface `#1a1a1a`, hairline inset edges, 10px radius, white
-  text, hover to `#252525`. Primary variant uses the accent gradient.
-- Badge: `#232323` pill, 10-11px label, hairline top highlight.
-- Table: header row uppercase 10px muted; rows separated by inset
-  `#303030` hairlines; all numbers in Geist Mono with tabular numerals.
-- Card/panel: `#151515` on `#0f0f0f`, 1px border `#ffffff1a` where a border
-  is needed, inset hairline edges otherwise.
-- Input: `#282828` background, focus ring in accent, 10px radius.
-- Chat: other bubbles `#232323`, own bubbles accent gradient, rounded 12px
-  with a small corner on the last message of a group.
-- Nav: bottom tabs on mobile with safe-area padding; desktop left rail
-  with icon plus label, active item in accent with a hairline underline.
+- Primary button: gold gradient (bright to deep), ink text, soft glow
+  that intensifies on hover. Pills on the landing page.
+- Eyebrow: mono micro-caps in gold with a glowing dot, used above every
+  section title.
+- Section divider: one-pixel gold gradient fading to transparent, with
+  the eyebrow label to its left.
+- Own chat bubble: gold gradient with ink text; agent bubble stays the
+  neutral badge tone.
+- Active nav: gold dot with an ember pulse.
+- Attribution: CoinGecko green dot before "Data by CoinGecko API".
