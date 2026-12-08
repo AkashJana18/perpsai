@@ -86,7 +86,7 @@ async function ensureFunded(
   }
 
   throw new PmAmmError(
-    `builder wallet needs devnet SOL. Fund ${keypair.publicKey.toBase58()} at https://faucet.solana.com (0.05 SOL is plenty), then try again.`,
+    `builder wallet needs test SOL. Fund ${keypair.publicKey.toBase58()} at https://faucet.solana.com (0.05 SOL is plenty), then try again.`,
   );
 }
 

@@ -27,7 +27,7 @@ export async function POST(request: Request) {
       strategy: null,
       source: "fallback",
       marketRequest,
-      reply: `Market request drafted: "${marketRequest.question}". Creating it on devnet seeds it with 50 mUSDC of liquidity at 50/50 odds.`,
+      reply: `Market request drafted: "${marketRequest.question}". Creating it seeds it with 50 mUSDC of liquidity at 50/50 odds.`,
     };
     return NextResponse.json(reply);
   }
