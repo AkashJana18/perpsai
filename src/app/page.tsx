@@ -40,7 +40,7 @@ const steps = [
   },
   {
     n: "III",
-    title: "Paper run",
+    title: "Test run",
     body: "The bot trades simulated capital on live data and logs every decision with its reasons.",
   },
   {
@@ -83,9 +83,6 @@ export default function Home() {
             </span>
             <span className="font-display text-lg font-semibold tracking-tight">
               PerpsAI
-            </span>
-            <span className="rounded-[6px] border border-line bg-badge px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-white/50">
-              working name
             </span>
           </div>
           <nav className="hidden items-center gap-6 sm:flex">
@@ -132,7 +129,7 @@ export default function Home() {
                 href="/terminal"
                 className="rounded-full bg-gradient-to-r from-accent-2 via-accent to-accent-deep px-6 py-3 text-sm font-semibold text-accent-ink shadow-glow-soft transition-all hover:opacity-95 hover:shadow-glow"
               >
-                Try the paper mode
+                Launch the terminal
               </a>
               <a
                 href="https://github.com/AkashJana18/perpsai"
@@ -141,7 +138,7 @@ export default function Home() {
                 View source
               </a>
               <span className="font-mono text-xs text-white/40">
-                no custody, paper first, devnet live
+                non-custodial, live data, fully auditable
               </span>
             </div>
           </div>
@@ -149,10 +146,10 @@ export default function Home() {
           {/* stats */}
           <div className="relative mt-14 grid grid-cols-2 overflow-hidden rounded-2xl border border-line bg-panel shadow-panel sm:grid-cols-4">
             {[
-              ["2", "hackathons entered"],
-              ["$150k+", "prize pools on the line"],
-              ["paper first", "zero risk to start"],
-              ["1 log", "every trade explained"],
+              ["2", "venues live"],
+              ["60s", "decision loop"],
+              ["100%", "decisions explained"],
+              ["0", "custody risk"],
             ].map(([value, label], i) => (
               <div
                 key={label}
@@ -229,8 +226,7 @@ export default function Home() {
               the loop
             </div>
             <p className="mt-2 font-mono text-sm leading-relaxed text-white/80">
-              chat &rarr; strategy &rarr; paper bot &rarr; decision log &rarr;
-              live
+              chat &rarr; strategy &rarr; bot &rarr; decision log &rarr; live
             </p>
           </div>
         </section>
@@ -248,8 +244,8 @@ export default function Home() {
             </div>
             <p className="flex items-center gap-2 font-mono text-xs text-white/50">
               <span className="size-1.5 rounded-full bg-cg-green" />
-              Data by CoinGecko API. Built for the Perps and Prediction Markets
-              and Long Tail hackathons.
+              Data by CoinGecko API. Built on Solana for perps and prediction
+              markets.
             </p>
             <p className="text-xs text-white/40">
               Educational tool. Not financial advice.
