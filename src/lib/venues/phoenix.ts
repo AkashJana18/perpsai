@@ -1,7 +1,9 @@
 /**
  * Phoenix perps client (judge venue). Read-only REST for the paper engine.
  * - Funding: GET /v1/funding/overview returns per-symbol series with
- *   fundingRate as a per-hour fraction. Percent per hour = rate * 100.
+ *   fundingAmountPerUnit and markPrice. Percent per hour is
+ *   (amount / markPrice) * 100. The fundingRate field is basis points per
+ *   hour, so it falls back with rate / 100.
  * - Order book: GET /v1/view/orderbook/{symbol} returns bids and asks as
  *   [price, size] pairs.
  */
@@ -12,6 +14,7 @@ const PHOENIX_API =
 interface PhoenixFundingPoint {
   timestamp: number;
   markPrice?: string;
+  fundingAmountPerUnit?: string;
   fundingRate?: string;
 }
 
@@ -34,9 +37,16 @@ export async function getFundingRatePercentPerHour(
     };
     const series = data.series?.find((item) => item.symbol === symbol);
     const last = series?.points?.at(-1);
-    if (!last?.fundingRate) return null;
+    if (!last) return null;
+
+    const amount = Number(last.fundingAmountPerUnit);
+    const mark = Number(last.markPrice);
+    if (Number.isFinite(amount) && Number.isFinite(mark) && mark > 0) {
+      return (amount / mark) * 100;
+    }
+
     const rate = Number(last.fundingRate);
-    return Number.isFinite(rate) ? rate * 100 : null;
+    return Number.isFinite(rate) ? rate / 100 : null;
   } catch {
     return null;
   }
