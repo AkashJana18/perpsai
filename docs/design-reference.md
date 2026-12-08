@@ -10,7 +10,7 @@ Sources and evidence:
   typography, serif display with one italic emphasis word, stadium-pill
   CTAs, mono micro-cap eyebrows.
 - Mythcore/dark-fantasy principles: ink darkness as foundation, antique
-  gold with restraint, earned luminance, ember glows, vignettes.
+  the CoinGecko green with restraint, earned luminance, ember glows, vignettes.
 
 ## Evidence: tokens from the Trenchers bundle (2026-12-08)
 
@@ -33,10 +33,11 @@ Geist and Geist Mono with tabular numerals, PnL green and red, 10px radii
 inside the terminal, dense tables, bottom tab nav, ambient glows and the
 beam sweep motion language.
 
-Change: the brand accent is now antique gold. Primary #d9a441, bright
-#f2c76e, highlight #f7e3b8, deep #8f6a1e. Dark ink #120b02 sits on gold.
-CoinGecko green #8dc63f and blue #0093da are reserved for attribution and
-data credit, never for brand chrome.
+Change: the brand accent is now CoinGecko green. Primary #8dc63f, bright
+#a6d45c, highlight #dcf0ae, deep #5f8f1f. Dark ink #0d1303 sits on the
+green. CoinGecko blue #0093da is the secondary accent: it carries the
+beam's second stop, the corner glows, and the attribution dot. PnL up and
+down colors stay untouched.
 
 Typography (Fable's three registers):
 
@@ -49,10 +50,10 @@ Typography (Fable's three registers):
 
 Light and depth:
 
-- Page canvas is ink #08080a with a top-centered vignette, gold ember
-  radial glows at the corners, and a faint 56px grid fading at 40 to 45
+- Page canvas is ink #08080a with a top-centered vignette, green and blue
+  ember radial glows at the corners, and a faint 56px grid fading at 40 to 45
   percent.
-- Gold appears sparingly: gradient headlines, the beam sweep, glowing
+- Green appears sparingly: gradient headlines, the beam sweep, glowing
   dots, card hover borders, primary CTAs. Secondary surfaces stay
   near-black with hairline edges.
 - Landing CTAs are stadium pills (Fable). Terminal controls keep the
@@ -60,13 +61,13 @@ Light and depth:
 
 ## Component recipes
 
-- Primary button: gold gradient (bright to deep), ink text, soft glow
+- Primary button: green gradient (bright to deep), ink text, soft glow
   that intensifies on hover. Pills on the landing page.
-- Eyebrow: mono micro-caps in gold with a glowing dot, used above every
+- Eyebrow: mono micro-caps in green with a glowing dot, used above every
   section title.
-- Section divider: one-pixel gold gradient fading to transparent, with
+- Section divider: one-pixel green gradient fading to transparent, with
   the eyebrow label to its left.
-- Own chat bubble: gold gradient with ink text; agent bubble stays the
+- Own chat bubble: green gradient with ink text; agent bubble stays the
   neutral badge tone.
-- Active nav: gold dot with an ember pulse.
+- Active nav: green dot with an ember pulse.
 - Attribution: CoinGecko green dot before "Data by CoinGecko API".
