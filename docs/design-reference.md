@@ -59,6 +59,26 @@ Light and depth:
 - Landing CTAs are stadium pills (Fable). Terminal controls keep the
   10px radius for density.
 
+## Landing page (v4)
+
+The marketing page follows the trenchers.ai hierarchy captured on
+2026-12-08: a fixed 62px nav, a full-viewport centered hero, one white
+stadium CTA, a live terminal product shot, and then centered feature
+sections with 42px titles and 15 to 18px muted body copy. The PerpsAI
+differences are the copy, the CoinGecko green and blue accents, Cormorant
+italics on a single word, and a terminal mock built from product tokens
+instead of a screenshot.
+
+Sections in order: hero, product shot ("Or take the wheel yourself."),
+agents ("One terminal. Spawnable agents. Full control."), first trade
+("Watch it hunt for its first trade."), paper to live ("Paper first. Live
+when you are ready."), closing CTA, footer.
+
+The logo is a candlestick body with a blue price tick and a four point
+spark, one glyph at 32px. It appears in the nav, terminal rail, sidebar,
+header, favicon, and closing CTA. Keep it monochrome-safe and do not add
+a container shape that competes with the chart.
+
 ## Component recipes
 
 - Primary button: green gradient (bright to deep), ink text, soft glow
