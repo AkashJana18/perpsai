@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import type { ReactNode } from "react";
 import { Sidebar } from "@/components/shell/sidebar";
 import { Header } from "@/components/shell/header";
@@ -30,11 +31,13 @@ function AmbientGlow() {
 }
 
 export function Shell({ children }: { children: ReactNode }) {
+  const [collapsed, setCollapsed] = useState(false);
+
   return (
     <div className="min-h-screen bg-page-bg">
       <AmbientGlow />
-      <Sidebar />
-      <div className="lg:pl-56">
+      <Sidebar collapsed={collapsed} onToggle={() => setCollapsed((c) => !c)} />
+      <div className={collapsed ? "lg:pl-16" : "lg:pl-56"}>
         <Header />
         <main className="px-4 pb-20 pt-4 sm:px-6 lg:pb-8">{children}</main>
       </div>
