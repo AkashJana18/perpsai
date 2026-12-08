@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { strategySchema } from "@/lib/agent/schema";
+import { strategySchema, normalizeStrategy } from "@/lib/agent/schema";
 import { getStorage } from "@/lib/db/store";
 
 export async function GET() {
@@ -33,7 +33,14 @@ export async function POST(request: Request) {
 
   try {
     const storage = getStorage();
-    const stored = await storage.createStrategy(parsed.data);
+    const normalized = normalizeStrategy(parsed.data);
+    if (!normalized || normalized.entryGates.length === 0) {
+      return NextResponse.json(
+        { error: "strategy must include at least one valid entry gate" },
+        { status: 400 },
+      );
+    }
+    const stored = await storage.createStrategy(normalized);
     return NextResponse.json({ strategy: stored }, { status: 201 });
   } catch (err) {
     return NextResponse.json(
