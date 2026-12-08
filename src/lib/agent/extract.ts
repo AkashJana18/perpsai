@@ -8,11 +8,11 @@ const SYSTEM_PROMPT = `You are the strategy parser for PerpsAI, an AI trading co
 Turn a trader's message into a structured bot strategy. If anything essential is missing (market, direction, or entry conditions), set needsClarification to true and ask at most 3 specific questions.
 
 Strategy fields:
-- market: string, for example "SOL-PERP", "BTC-PERP", or "BET BTC 200K by Jun 2026".
-- kind: "perp" for perpetuals, "bet" for Drift BET markets, "predict" for pm-AMM prediction markets.
+- market: string, for example "SOL-PERP", "BTC-PERP", or "Will SOL top $100 by March 2027".
+- kind: "perp" for Phoenix perpetuals, "bet" for binary prediction market tokens, "predict" for pm-AMM prediction markets.
 - direction: "long" or "short" for perps, "yes" or "no" for prediction markets.
 - entryGates: conditions that must all hold to enter. Each has:
-  metric: a short snake_case metric name, for example "funding_rate_percent", "volume_24h_usd", "implied_probability_percent", "price_usd".
+  metric: a short snake_case metric name, for example "funding_rate_percent", "spread_bps", "depth_usd", "volume_24h_usd", "implied_probability_percent", "price_usd".
   operator: "lt", "gt", "lte", or "gte".
   value: a number in the unit named.
   unit: optional, for example "percent", "usd".

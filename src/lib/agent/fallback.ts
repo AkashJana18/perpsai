@@ -92,6 +92,35 @@ function findGates(message: string): { gates: EntryGate[]; exits: ExitRule[] } {
     });
   }
 
+  const spread = message.match(/spread[^\d]*?(below|under|above|over|less than|more than|<|>|<=|>=)?\s*([\d.]+)\s*bps?/i);
+  if (spread) {
+    gates.push({
+      metric: "spread_bps",
+      operator: spread[1] ? findOperator(message, "spread") : "lt",
+      value: Number(spread[2]),
+      unit: "bps",
+    });
+  }
+
+  const depth = message.match(/depth[^\d$]*?\$?\s*([\d.]+)\s*([KMB])?\b/i);
+  if (depth) {
+    const raw = Number(depth[1]);
+    const mult =
+      depth[2] === "B"
+        ? 1_000_000_000
+        : depth[2] === "M"
+          ? 1_000_000
+          : depth[2] === "K"
+            ? 1_000
+            : 1;
+    gates.push({
+      metric: "depth_usd",
+      operator: findOperator(message, "depth"),
+      value: raw * mult,
+      unit: "usd",
+    });
+  }
+
   const stop = message.match(/stop[^\d-]*?(-?[\d.]+)\s*%/i);
   if (stop) {
     exits.push({
