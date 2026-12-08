@@ -1,5 +1,5 @@
 import { coingecko } from "@/lib/marketdata/coingecko";
-import { getFundingRatePercentPerHour } from "@/lib/venues/drift";
+import { getFundingRatePercentPerHour, getOrderBook } from "@/lib/venues/phoenix";
 import type { MarketSnapshot } from "@/lib/paper/engine";
 import type { Strategy } from "@/types/strategy";
 
@@ -11,6 +11,16 @@ const MARKET_COIN_IDS: Record<string, string> = {
   "SOL-PERP": "solana",
   "BTC-PERP": "bitcoin",
   "ETH-PERP": "ethereum",
+};
+
+/**
+ * Phoenix order book symbol per known market symbol. Markets outside this
+ * map skip Phoenix reads.
+ */
+const MARKET_PHOENIX_SYMBOLS: Record<string, string> = {
+  "SOL-PERP": "SOL",
+  "BTC-PERP": "BTC",
+  "ETH-PERP": "ETH",
 };
 
 function lastVolumeUsd(chart: Awaited<ReturnType<typeof coingecko.marketChartRange>>): number | null {
@@ -32,13 +42,16 @@ async function liveSnapshot(strategy: Strategy): Promise<MarketSnapshot | null> 
     if (!Array.isArray(last) || last.length < 2) return null;
     const price = last[1];
 
-    const implied =
-      strategy.kind !== "perp" ? price * 100 : null;
+    const phoenixSymbol = MARKET_PHOENIX_SYMBOLS[strategy.market];
+    const [funding, book] =
+      strategy.kind === "perp" && phoenixSymbol
+        ? await Promise.all([
+            getFundingRatePercentPerHour(phoenixSymbol),
+            getOrderBook(phoenixSymbol),
+          ])
+        : [null, { spreadBps: null, depthUsd: null }];
 
-    const funding =
-      strategy.kind === "perp"
-        ? await getFundingRatePercentPerHour(strategy.market)
-        : null;
+    const implied = strategy.kind !== "perp" ? price * 100 : null;
 
     return {
       market: strategy.market,
@@ -46,6 +59,8 @@ async function liveSnapshot(strategy: Strategy): Promise<MarketSnapshot | null> 
       fundingRatePercent: funding,
       volume24hUsd: lastVolumeUsd(chart),
       impliedProbabilityPercent: implied,
+      spreadBps: book.spreadBps,
+      depthUsd: book.depthUsd,
       source: "live",
     };
   } catch {
@@ -78,6 +93,8 @@ function demoSnapshot(strategy: Strategy): MarketSnapshot {
     volume24hUsd: demoVolumes[strategy.market] ?? 100_000_000,
     impliedProbabilityPercent:
       strategy.kind !== "perp" ? price : null,
+    spreadBps: strategy.kind === "perp" ? 2 + tick : null,
+    depthUsd: strategy.kind === "perp" ? 2_500_000 - tick * 50_000 : null,
     source: "demo",
   };
 }

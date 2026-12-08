@@ -7,6 +7,8 @@ export interface MarketSnapshot {
   fundingRatePercent: number | null;
   volume24hUsd: number | null;
   impliedProbabilityPercent: number | null;
+  spreadBps: number | null;
+  depthUsd: number | null;
   source: "live" | "demo";
 }
 
@@ -35,6 +37,8 @@ const KNOWN_METRICS = new Set([
   "volume_24h_usd",
   "implied_probability_percent",
   "price_usd",
+  "spread_bps",
+  "depth_usd",
 ]);
 
 export function metricValueFor(
@@ -51,6 +55,10 @@ export function metricValueFor(
       return snapshot.impliedProbabilityPercent;
     case "price_usd":
       return snapshot.price;
+    case "spread_bps":
+      return snapshot.spreadBps;
+    case "depth_usd":
+      return snapshot.depthUsd;
     default:
       return null;
   }
