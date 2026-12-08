@@ -22,25 +22,28 @@ function pnlColor(value: number | null | undefined): string {
   return value >= 0 ? "text-up" : "text-down";
 }
 
+function balanceAmount(balance: WalletBalance): string {
+  const value =
+    balance.balance ??
+    String(Number(balance.balance_raw) / 10 ** balance.decimals);
+  const number = Number(value);
+  if (!Number.isFinite(number)) return "0";
+  return number.toLocaleString("en-US", {
+    maximumFractionDigits: number >= 1 ? 2 : 4,
+  });
+}
+
 function HoldingRow({ balance }: { balance: WalletBalance }) {
-  const symbol = balance.attributes.token.symbol || "?";
-  const name = balance.attributes.token.name || "unknown";
-  const value = formatUsd(balance.attributes.balance_usd) ?? "$0.00";
+  const symbol = balance.symbol || "?";
+  const name = balance.name || "unknown";
+  const value = formatUsd(balance.value_usd) ?? "$0.00";
+  const change = Number(balance.h24_price_change_percentage);
   return (
     <div className="flex items-center justify-between rounded-[10px] border border-line bg-card px-3 py-2">
       <div className="flex min-w-0 items-center gap-2.5">
-        {balance.attributes.token.image_url ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={balance.attributes.token.image_url}
-            alt={symbol}
-            className="size-5 rounded-full"
-          />
-        ) : (
-          <span className="grid size-5 place-items-center rounded-full bg-badge font-mono text-[9px] text-white/60">
-            {symbol.slice(0, 2)}
-          </span>
-        )}
+        <span className="grid size-5 shrink-0 place-items-center rounded-full bg-badge font-mono text-[9px] text-white/60">
+          {symbol.slice(0, 2)}
+        </span>
         <div className="min-w-0">
           <div className="truncate font-mono text-xs font-medium text-white/80">
             {symbol}
@@ -51,9 +54,13 @@ function HoldingRow({ balance }: { balance: WalletBalance }) {
       <div className="text-right">
         <div className="font-mono text-xs tabular-nums">{value}</div>
         <div className="font-mono text-[10px] text-white/40">
-          {Number(balance.attributes.balance).toLocaleString("en-US", {
-            maximumFractionDigits: 4,
-          })}
+          {balanceAmount(balance)}
+          {Number.isFinite(change) && (
+            <span className={`ml-1.5 ${pnlColor(change)}`}>
+              {change >= 0 ? "+" : ""}
+              {change.toFixed(1)}%
+            </span>
+          )}
         </div>
       </div>
     </div>
@@ -69,7 +76,10 @@ function LivePortfolio({ address }: { address: string }) {
     fetch("/api/coingecko", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ op: "portfolio", args: { address } }),
+      body: JSON.stringify({
+        op: "portfolio",
+        args: { address, network: "solana" },
+      }),
     })
       .then((res) =>
         res.ok ? (res.json() as Promise<PortfolioSummary>) : null,
@@ -110,17 +120,13 @@ function LivePortfolio({ address }: { address: string }) {
     );
   }
 
+  const holdingsValue = data.balances.reduce(
+    (sum, balance) => sum + Number(balance.value_usd ?? 0),
+    0,
+  );
   const totalUsd =
-    formatUsd(data.pnl.total_value_usd) ??
-    formatUsd(
-      String(
-        data.balances.reduce(
-          (sum, balance) => sum + Number(balance.attributes.balance_usd ?? 0),
-          0,
-        ),
-      ),
-    ) ??
-    "$0.00";
+    formatUsd(data.totalValueUsd) ?? formatUsd(String(holdingsValue)) ?? "$0.00";
+  const change24h = data.change24hUsd;
 
   return (
     <Card>
@@ -130,22 +136,24 @@ function LivePortfolio({ address }: { address: string }) {
           {totalUsd}
         </span>
         <span
-          className={`font-mono text-xs tabular-nums ${pnlColor(Number(data.pnl.pnl_24h_usd))}`}
+          className={`font-mono text-xs tabular-nums ${pnlColor(change24h)}`}
         >
-          {data.pnl.pnl_24h_usd
-            ? `${Number(data.pnl.pnl_24h_usd) >= 0 ? "+" : ""}${Number(data.pnl.pnl_24h_usd).toFixed(2)} 24h`
-            : "24h pnl n/a"}
+          {change24h === null
+            ? "24h n/a"
+            : `${change24h >= 0 ? "+" : ""}$${Math.abs(change24h).toLocaleString(
+                "en-US",
+                { minimumFractionDigits: 2, maximumFractionDigits: 2 },
+              )} 24h`}
         </span>
       </div>
       <div className="mt-4 space-y-2">
         {data.balances.slice(0, 6).map((balance) => (
-          <HoldingRow
-            key={balance.attributes.token.address}
-            balance={balance}
-          />
+          <HoldingRow key={balance.address} balance={balance} />
         ))}
         {data.balances.length === 0 && (
-          <p className="text-xs text-white/40">No tokens found in this wallet.</p>
+          <p className="text-xs text-white/40">
+            No mainnet tokens found for this wallet.
+          </p>
         )}
       </div>
       <p className="mt-4 border-t border-line pt-3 font-mono text-[10px] leading-relaxed text-white/30">

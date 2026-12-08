@@ -86,17 +86,50 @@ export const coingecko = {
   },
 
   async portfolio(address: string): Promise<PortfolioSummary> {
-    const [balances, pnl] = await Promise.all([
-      cgFetch<WalletBalancesResponse>(`/onchain/wallets/${address}/balances`),
-      cgFetch<WalletPnlResponse>(`/onchain/wallets/${address}/pnl`),
+    // The wallet endpoints require an explicit network list. PerpsAI is
+    // Solana only, so every balance and PnL query scopes to solana.
+    const networks = "solana";
+
+    const balancesPromise = cgFetch<WalletBalancesResponse>(
+      `/onchain/wallets/${address}/balances`,
+      { networks },
+    );
+    const pnlPromise = cgFetch<WalletPnlResponse>(
+      `/onchain/wallets/${address}/pnl`,
+      { networks },
+    );
+
+    const [balancesResult, pnlResult] = await Promise.allSettled([
+      balancesPromise,
+      pnlPromise,
     ]);
+
+    if (balancesResult.status === "rejected") {
+      throw balancesResult.reason;
+    }
+
+    const attributes = balancesResult.value.data.attributes;
+    const balances = attributes.balances ?? [];
+
+    let change24hUsd: number | null = null;
+    for (const balance of balances) {
+      const value = Number(balance.value_usd);
+      const change = Number(balance.h24_price_change_percentage);
+      if (!Number.isFinite(value) || !Number.isFinite(change)) continue;
+      change24hUsd = (change24hUsd ?? 0) + (value * change) / 100;
+    }
+
+    const pnlAttributes =
+      pnlResult.status === "fulfilled"
+        ? pnlResult.value.data.attributes
+        : null;
+
     return {
-      balances: balances.data,
-      pnl: {
-        pnl_24h_usd: pnl.data.attributes.pnl_24h_usd ?? null,
-        pnl_30d_usd: pnl.data.attributes.pnl_30d_usd ?? null,
-        total_value_usd: pnl.data.attributes.total_value_usd ?? null,
-      },
+      balances,
+      totalValueUsd: attributes.total_value_usd ?? null,
+      change24hUsd,
+      realizedPnlUsd: pnlAttributes?.total_realized_pnl_usd ?? null,
+      unrealizedPnlUsd: pnlAttributes?.total_unrealized_pnl_usd ?? null,
     };
   },
 

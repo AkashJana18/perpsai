@@ -9,41 +9,59 @@ export interface TokenPriceResponse {
 }
 
 export interface WalletBalance {
-  type: string;
-  attributes: {
-    balance: string;
-    token: {
-      address: string;
-      symbol: string;
-      name: string;
-      decimals: number;
-      image_url: string | null;
-    };
-    balance_usd: string;
-  };
+  network: string;
+  address: string;
+  token_type: string;
+  name: string;
+  symbol: string;
+  decimals: number;
+  coingecko_coin_id: string | null;
+  balance_raw: string;
+  balance: string | null;
+  price_usd: string | null;
+  value_usd: string | null;
+  h24_price_change_percentage: string | null;
+  total_reserve_in_usd: string | null;
 }
 
 export interface WalletBalancesResponse {
-  data: WalletBalance[];
+  data: {
+    id: string;
+    type: string;
+    attributes: {
+      wallet_address: string;
+      total_value_usd: string;
+      total_holdings: number;
+      networks: Array<{
+        network: string;
+        value_usd: string;
+        holdings: number;
+        last_updated_at: string;
+      }>;
+      balances: WalletBalance[];
+    };
+  };
 }
 
 export interface WalletPnlResponse {
   data: {
+    id: string;
+    type: string;
     attributes: {
-      pnl_24h_usd?: string;
-      pnl_30d_usd?: string;
-      total_value_usd?: string;
+      wallet_address: string;
+      total_realized_pnl_usd: string;
+      total_unrealized_pnl_usd: string;
+      total_tokens: number;
     };
   };
 }
 
 export interface PortfolioSummary {
   balances: WalletBalance[];
-  pnl: {
-    pnl_24h_usd: string | null;
-    pnl_30d_usd: string | null;
-    total_value_usd: string | null;
-  };
+  totalValueUsd: string | null;
+  change24hUsd: number | null;
+  realizedPnlUsd: string | null;
+  unrealizedPnlUsd: string | null;
 }
 
 export interface MarketChartPoint {
