@@ -1,36 +1,38 @@
 import { NextResponse } from "next/server";
 import { getStorage } from "@/lib/db/store";
 import { sendTelegram } from "@/lib/alerts/telegram";
-import { decide, type PositionState } from "@/lib/paper/engine";
+import { decide } from "@/lib/paper/engine";
 import { getSnapshot } from "@/lib/paper/snapshots";
 
-/**
- * In-memory paper positions. Resets on restart, which is fine for the
- * hackathon paper engine. Move to storage before mainnet live trading.
- */
-const positions = new Map<string, PositionState>();
-
-export async function POST() {
+async function tick() {
   try {
     const storage = getStorage();
     const strategies = await storage.listStrategies();
-    const made: Array<{ market: string; action: string; size: string; gate: string; source: string }> = [];
+    const made: Array<{
+      market: string;
+      action: string;
+      size: string;
+      gate: string;
+      source: string;
+    }> = [];
 
     for (const strategy of strategies) {
       if (strategy.status !== "paper") continue;
 
       const snapshot = await getSnapshot(strategy);
-      const position = positions.get(strategy.id) ?? null;
+      const position = await storage.getPosition(strategy.id);
       const decision = decide(strategy, snapshot, position);
 
       if (decision.action === "ENTER") {
-        positions.set(strategy.id, {
-          entryPrice: snapshot.price,
+        await storage.setPosition({
+          strategyId: strategy.id,
           direction: strategy.direction,
+          entryPrice: snapshot.price,
           sizeUsd: strategy.risk.maxPositionUsd,
+          openedAt: new Date().toISOString(),
         });
       } else if (decision.action === "EXIT") {
-        positions.delete(strategy.id);
+        await storage.clearPosition(strategy.id);
       }
 
       await storage.appendDecision({
@@ -59,9 +61,7 @@ export async function POST() {
         (decision) =>
           `${decision.action} ${decision.market} (${decision.size}): ${decision.gate}`,
       );
-      alertsSent = await sendTelegram(
-        `PerpsAI paper tick\n${lines.join("\n")}`,
-      );
+      alertsSent = await sendTelegram(`PerpsAI paper tick\n${lines.join("\n")}`);
     }
 
     return NextResponse.json({
@@ -75,4 +75,26 @@ export async function POST() {
       { status: 500 },
     );
   }
+}
+
+/**
+ * Manual tick from the terminal UI.
+ */
+export async function POST() {
+  return tick();
+}
+
+/**
+ * Scheduled tick. Vercel Cron sends GET with an Authorization bearer token
+ * when CRON_SECRET is set. External schedulers can use the same endpoint.
+ */
+export async function GET(request: Request) {
+  const secret = process.env.CRON_SECRET;
+  if (secret) {
+    const header = request.headers.get("authorization");
+    if (header !== `Bearer ${secret}`) {
+      return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+    }
+  }
+  return tick();
 }
