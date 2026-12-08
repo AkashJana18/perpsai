@@ -56,7 +56,7 @@ function findGates(message: string): { gates: EntryGate[]; exits: ExitRule[] } {
   const gates: EntryGate[] = [];
   const exits: ExitRule[] = [];
 
-  const funding = message.match(/funding[^\d]*?(below|under|above|over|less than|more than|<|>|<=|>=)?\s*([\d.]+)\s*%/i);
+  const funding = message.match(/funding[^\d]*?(below|under|above|over|less than|more than|<|>|<=|>=)?\s*([\d.]+)\s*(?:%|percent)/i);
   if (funding) {
     const operator = funding[1]
       ? findOperator(message, "funding")
@@ -82,7 +82,7 @@ function findGates(message: string): { gates: EntryGate[]; exits: ExitRule[] } {
     });
   }
 
-  const implied = message.match(/(?:implied|odds)[^\d]*?(below|under|above|over|less than|more than|<|>|<=|>=)?\s*([\d.]+)\s*%/i);
+  const implied = message.match(/(?:implied|odds)[^\d]*?(below|under|above|over|less than|more than|<|>|<=|>=)?\s*([\d.]+)\s*(?:%|percent)/i);
   if (implied) {
     gates.push({
       metric: "implied_probability_percent",
@@ -121,7 +121,7 @@ function findGates(message: string): { gates: EntryGate[]; exits: ExitRule[] } {
     });
   }
 
-  const stop = message.match(/stop[^\d-]*?(-?[\d.]+)\s*%/i);
+  const stop = message.match(/stop[^\d-]*?(-?[\d.]+)\s*(?:%|percent)/i);
   if (stop) {
     exits.push({
       kind: "stop",
@@ -130,7 +130,7 @@ function findGates(message: string): { gates: EntryGate[]; exits: ExitRule[] } {
     });
   }
 
-  const take = message.match(/take(?:\s*profit)?[^\d+]*?(\+?[\d.]+)\s*%/i);
+  const take = message.match(/take(?:\s*profit)?[^\d+]*?(\+?[\d.]+)\s*(?:%|percent)/i);
   if (take) {
     exits.push({
       kind: "take",
