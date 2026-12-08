@@ -207,7 +207,7 @@ export function TerminalPreview() {
             <div className="min-w-0 p-3.5">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <span className="grid size-5 place-items-center rounded-full bg-gradient-to-br from-[#9945ff] to-[#14f195] font-mono text-[8px] font-bold text-black">
+                  <span className="grid size-5 place-items-center rounded-full bg-gradient-to-br from-accent-2 to-cg-blue font-mono text-[8px] font-bold text-black">
                     S
                   </span>
                   <span className="font-mono text-[10px] font-medium text-white/80">
