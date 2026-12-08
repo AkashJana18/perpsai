@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
+import { LogoMark } from "@/components/ui/logo";
 import { WalletIcon } from "@/components/ui/icons";
 import { useWallet } from "@/components/auth/wallet-context";
 
@@ -14,8 +15,8 @@ export function Header() {
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-line bg-page-bg/90 px-4 backdrop-blur sm:px-6">
       <div className="flex items-center gap-2.5">
-        <span className="grid size-6 place-items-center rounded-full bg-gradient-to-br from-accent-2 to-accent-deep font-display text-xs font-semibold text-accent-ink shadow-glow-soft lg:hidden">
-          P
+        <span className="lg:hidden">
+          <LogoMark className="size-6" />
         </span>
         <span className="font-mono text-xs uppercase tracking-widest text-white/40">
           PerpsAI Terminal

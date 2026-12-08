@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Logo, LogoMark } from "@/components/ui/logo";
 import {
   AgentIcon,
   LogIcon,
@@ -32,18 +33,13 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
     >
       <div
         className={`flex h-16 items-center border-b border-line ${
-          collapsed ? "justify-center px-0" : "gap-2.5 px-5"
+          collapsed ? "justify-center px-0" : "px-4"
         }`}
       >
-        <span className="grid size-7 shrink-0 place-items-center rounded-full bg-gradient-to-br from-accent-2 to-accent-deep font-display text-sm font-semibold text-accent-ink shadow-glow-soft">
-          P
-        </span>
-        {!collapsed && (
-          <>
-            <span className="font-display text-lg font-semibold tracking-tight">
-              PerpsAI
-            </span>
-          </>
+        {collapsed ? (
+          <LogoMark className="size-7" />
+        ) : (
+          <Logo size={22} />
         )}
       </div>
 
