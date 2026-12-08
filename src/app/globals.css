@@ -2,10 +2,10 @@
 
 /*
  * PerpsAI design system v3 "Mythos".
- * Ink-black canvas, antique gold accent, ember glows, and Fable's
- * three-register typography (serif display, sans body, mono data).
- * Neutral scale and beam language adapted from trenchers.ai (see
- * docs/design-reference.md, REA evidence dated 2026-12-08).
+ * Ink-black canvas, CoinGecko green accent with blue secondary, ember
+ * glows, and Fable's three-register typography (serif display, sans body,
+ * mono data). Neutral scale and beam language adapted from trenchers.ai
+ * (see docs/design-reference.md, REA evidence dated 2026-12-08).
  */
 
 @theme {
@@ -25,16 +25,16 @@
   --color-line: #ffffff14;
   --color-line-strong: #ffffff2b;
 
-  /* mythic gold accent */
-  --color-accent: #d9a441;
-  --color-accent-2: #f2c76e;
-  --color-accent-highlight: #f7e3b8;
-  --color-accent-deep: #8f6a1e;
-  --color-accent-ink: #120b02;
+  /* coin gecko green primary accent */
+  --color-accent: #8dc63f;
+  --color-accent-2: #a6d45c;
+  --color-accent-highlight: #dcf0ae;
+  --color-accent-deep: #5f8f1f;
+  --color-accent-ink: #0d1303;
 
-  /* coin gecko brand, reserved for attribution */
-  --color-cg-green: #8dc63f;
+  /* coin gecko blue, the secondary accent */
   --color-cg-blue: #0093da;
+  --color-cg-green: #8dc63f;
 
   /* pnl semantics (trenchers) */
   --color-up: #2fe0a4;
@@ -51,9 +51,9 @@
     0 0.5px 0 rgb(255 255 255 / 0.16);
   --shadow-badge: 0 0.5px 0 rgb(255 255 255 / 0.07);
   --shadow-panel: inset 0 1px 0 rgb(255 255 255 / 0.04);
-  --shadow-glow: 0 0 26px rgb(217 164 65 / 0.3), 0 0 70px rgb(242 199 110 / 0.14);
-  --shadow-glow-soft: 0 0 40px rgb(217 164 65 / 0.1),
-    0 0 90px rgb(143 106 30 / 0.08);
+  --shadow-glow: 0 0 26px rgb(141 198 63 / 0.35), 0 0 70px rgb(0 147 218 / 0.18);
+  --shadow-glow-soft: 0 0 40px rgb(141 198 63 / 0.12),
+    0 0 90px rgb(0 147 218 / 0.1);
 
   --animate-beam: beam-sweep 9s ease-in-out infinite;
   --animate-ember: ember-pulse 7s ease-in-out infinite;
@@ -85,43 +85,31 @@
   }
 }
 
-@utility text-gradient-gold {
-  background: linear-gradient(
-    100deg,
-    #f7e3b8 0%,
-    #f2c76e 38%,
-    #d9a441 72%,
-    #a8791f 100%
-  );
-  background-clip: text;
-  color: transparent;
-}
-
 @utility text-gradient-accent {
   background: linear-gradient(
     100deg,
-    #f7e3b8 0%,
-    #f2c76e 38%,
-    #d9a441 72%,
-    #a8791f 100%
+    #dcf0ae 0%,
+    #a6d45c 38%,
+    #8dc63f 72%,
+    #4a7018 100%
   );
   background-clip: text;
   color: transparent;
 }
 
 @utility glow-accent {
-  box-shadow: 0 0 26px rgb(217 164 65 / 0.3), 0 0 70px rgb(242 199 110 / 0.14);
+  box-shadow: 0 0 26px rgb(141 198 63 / 0.35), 0 0 70px rgb(0 147 218 / 0.18);
 }
 
 @utility glow-soft {
-  box-shadow: 0 0 40px rgb(217 164 65 / 0.1), 0 0 90px rgb(143 106 30 / 0.08);
+  box-shadow: 0 0 40px rgb(141 198 63 / 0.12), 0 0 90px rgb(0 147 218 / 0.1);
 }
 
 @utility tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* animated gold beam: trenchers' signature hue-shifting light sweep */
+/* animated green to blue beam: trenchers' signature light sweep */
 @keyframes beam-sweep {
   0%,
   100% {
@@ -144,7 +132,7 @@
   }
 }
 
-@utility beam-gold {
+@utility beam-accent {
   position: absolute;
   inset: -40% auto;
   width: 38%;
@@ -152,9 +140,9 @@
   background: linear-gradient(
     90deg,
     transparent,
-    rgb(242 199 110 / 0.32),
-    rgb(217 164 65 / 0.42),
-    rgb(242 199 110 / 0.32),
+    rgb(166 212 92 / 0.32),
+    rgb(141 198 63 / 0.45),
+    rgb(0 147 218 / 0.3),
     transparent
   );
   animation: beam-sweep 9s ease-in-out infinite;
