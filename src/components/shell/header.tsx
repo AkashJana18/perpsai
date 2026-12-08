@@ -1,6 +1,5 @@
 "use client";
 
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { WalletIcon } from "@/components/ui/icons";
 import { useWallet } from "@/components/auth/wallet-context";
@@ -23,9 +22,6 @@ export function Header() {
         </span>
       </div>
       <div className="flex items-center gap-3">
-        <Badge tone="accent" className="hidden sm:inline-flex">
-          devnet
-        </Badge>
         {authenticated && address ? (
           <div className="flex items-center gap-2">
             <span className="rounded-[6px] border border-line bg-badge px-2.5 py-1 font-mono text-xs text-white/80">

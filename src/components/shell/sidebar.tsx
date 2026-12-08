@@ -43,9 +43,6 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
             <span className="font-display text-lg font-semibold tracking-tight">
               PerpsAI
             </span>
-            <span className="ml-auto rounded-[6px] border border-line bg-badge px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-white/40">
-              beta
-            </span>
           </>
         )}
       </div>
@@ -87,8 +84,7 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
               Paper mode active
             </div>
             <p className="mt-1.5 text-[11px] leading-relaxed text-white/40">
-              Live execution is devnet only. No real funds, ever, during the
-              hackathon.
+              Every decision is logged before it reaches live execution.
             </p>
           </div>
         )}
