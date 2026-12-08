@@ -50,7 +50,7 @@ function WalletRow({
         </span>
       </span>
       {connecting && (
-        <span className="size-1.5 shrink-0 animate-ember rounded-full bg-accent shadow-[0_0_10px_2px_rgba(217,164,65,0.45)]" />
+        <span className="size-1.5 shrink-0 animate-ember rounded-full bg-accent shadow-[0_0_10px_2px_rgba(141,198,63,0.45)]" />
       )}
     </button>
   );

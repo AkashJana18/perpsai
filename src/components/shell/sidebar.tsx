@@ -69,7 +69,7 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
               <item.icon className="size-4 shrink-0" />
               {!collapsed && item.label}
               {!collapsed && active && (
-                <span className="ml-auto size-1.5 animate-ember rounded-full bg-accent shadow-[0_0_10px_2px_rgba(217,164,65,0.45)]" />
+                <span className="ml-auto size-1.5 animate-ember rounded-full bg-accent shadow-[0_0_10px_2px_rgba(141,198,63,0.45)]" />
               )}
             </Link>
           );

@@ -59,7 +59,7 @@ export default function Home() {
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse 130% 85% at 50% -15%, rgba(0,0,0,0.55) 0%, transparent 58%), radial-gradient(720px 480px at 15% 8%, rgba(217,164,65,0.10), transparent 62%), radial-gradient(640px 460px at 94% 92%, rgba(143,106,30,0.12), transparent 65%), radial-gradient(420px 300px at 72% 30%, rgba(242,199,110,0.05), transparent 70%)",
+              "radial-gradient(ellipse 130% 85% at 50% -15%, rgba(0,0,0,0.55) 0%, transparent 58%), radial-gradient(720px 480px at 15% 8%, rgba(141,198,63,0.12), transparent 62%), radial-gradient(640px 460px at 94% 92%, rgba(0,147,218,0.14), transparent 65%), radial-gradient(420px 300px at 72% 30%, rgba(141,198,63,0.05), transparent 70%)",
           }}
         />
         <div
@@ -106,15 +106,15 @@ export default function Home() {
 
         {/* hero */}
         <section className="relative py-16 sm:py-24">
-          <div aria-hidden className="beam-gold" />
+          <div aria-hidden className="beam-accent" />
           <div className="relative max-w-3xl">
             <div className="mb-6 inline-flex items-center gap-2 rounded-[6px] border border-accent/25 bg-panel px-3 py-1 font-mono text-xs tracking-wide text-accent-highlight shadow-glow-soft">
-              <span className="size-1.5 animate-ember rounded-full bg-accent shadow-[0_0_8px_2px_rgba(217,164,65,0.55)]" />
+              <span className="size-1.5 animate-ember rounded-full bg-accent shadow-[0_0_8px_2px_rgba(141,198,63,0.55)]" />
               Live on Solana, December 2026
             </div>
             <h1 className="font-display text-5xl font-medium leading-[1.04] tracking-tight sm:text-7xl">
               Trade perps and prediction markets with an agent that{" "}
-              <em className="font-display italic text-gradient-gold">
+              <em className="font-display italic text-gradient-accent">
                 shows its work
               </em>
               .
@@ -243,7 +243,7 @@ export default function Home() {
               </span>
             </div>
             <p className="flex items-center gap-2 font-mono text-xs text-white/50">
-              <span className="size-1.5 rounded-full bg-cg-green" />
+              <span className="size-1.5 rounded-full bg-cg-blue" />
               Data by CoinGecko API. Built on Solana for perps and prediction
               markets.
             </p>
