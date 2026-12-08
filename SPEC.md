@@ -50,8 +50,9 @@ Validation, in order of strength:
 
 ### Non-goals (explicit)
 
-- No custodial wallets. Users sign with their own wallet or Privy embedded
-  wallet; the product never holds funds in v1.
+- No custodial wallets. Users connect their own Solana wallet (Solflare
+  first, then any Wallet Standard extension); the product never holds
+  funds in v1.
 - No Rust programs in v1. All execution goes through existing venues via
   their SDKs.
 - No mainnet live execution with real funds during the hackathon. Paper on
@@ -91,8 +92,9 @@ wallet and basic trading vocabulary. Fiat on-ramps are out of scope.
 
 ### P0 (must ship by Dec 7, Perps submission)
 
-- Wallet connect (Privy embedded wallet plus standard Solana wallet
-  adapter) and portfolio view from CoinGecko onchain endpoints.
+- Wallet connect (native Solana wallet adapter: Solflare pinned first,
+  Phantom, then any installed Wallet Standard extension) and portfolio
+  view from CoinGecko onchain endpoints.
 - Chat composer with agent responses; strategy extraction to structured
   JSON (market, direction, entry gates, exit rules, risk).
 - Paper engine running against live data for Phoenix SOL-PERP (funding rate,
@@ -181,7 +183,7 @@ LLM flow for chat:
 | Framework | Next.js (App Router), React, TypeScript |
 | Styling | Tailwind CSS v4 with design tokens from docs/design-reference.md |
 | Fonts | Geist and Geist Mono (next/font) |
-| Auth | Privy (@privy-io/react-auth) with wallet adapter fallback |
+| Auth | @solana/wallet-adapter-react: Solflare first, Phantom, then auto-detected Wallet Standard extensions |
 | Market data | CoinGecko Pro API, Analyst plan (free until Dec 31) |
 | Perps | Phoenix REST (perp-api.phoenix.trade funding and order book) |
 | Prediction markets | @pm-amm/sdk (PREDICT pm-AMM) |

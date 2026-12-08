@@ -16,7 +16,8 @@ Built for the Solana Foundation Perps and Prediction Markets hackathon
 
 ## Stack
 
-Next.js 16 (App Router, Turbopack), TypeScript, Tailwind CSS v4, Privy,
+Next.js 16 (App Router, Turbopack), TypeScript, Tailwind CSS v4, Solana
+wallet adapter (Solflare, Phantom, any Wallet Standard extension),
 CoinGecko API, Phoenix perps data, PREDICT pm-AMM SDK, Supabase, Telegram.
 
 ## What works today
@@ -28,8 +29,8 @@ CoinGecko API, Phoenix perps data, PREDICT pm-AMM SDK, Supabase, Telegram.
   when reachable, and
   logs every decision with its reasons.
 - pm-AMM: create a prediction market on devnet from chat.
-- Live portfolio: connect a Solana wallet with Privy and see onchain
-  balances and PnL from CoinGecko.
+- Live portfolio: connect your Solana wallet (Solflare, Phantom, or any
+  installed extension) and see onchain balances and PnL from CoinGecko.
 - Storage: Supabase when configured, in-memory fallback otherwise.
 - Telegram alerts on paper ENTER and EXIT decisions when configured.
 
@@ -42,7 +43,7 @@ CoinGecko API, Phoenix perps data, PREDICT pm-AMM SDK, Supabase, Telegram.
 | Variable | Required | Notes |
 | --- | --- | --- |
 | COINGECKO_API_KEY | yes for live data | Pro or demo tier, auto-detected |
-| NEXT_PUBLIC_PRIVY_APP_ID | for wallet auth | From the Privy dashboard |
+| NEXT_PUBLIC_SOLANA_RPC_URL | no | Defaults to mainnet-beta public RPC |
 | OPENAI_API_KEY + OPENAI_BASE_URL | no | Any OpenAI-compatible API works, Groq free tier included. Agent falls back to rule parsing without it |
 | SUPABASE_URL + SUPABASE_ANON_KEY | no | Falls back to in-memory storage |
 | TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID | no | Paper tick alerts |
