@@ -73,7 +73,7 @@ export function PaperLive() {
                 key={step.n}
                 className="group flex gap-4 border-t border-white/[0.08] py-5 first:border-t-0 first:pt-0 last:pb-0"
               >
-                <span className="pt-0.5 font-mono text-[10px] tracking-[0.2em] text-white/25 transition-colors group-hover:text-accent">
+                <span className="pt-0.5 font-mono text-[10px] tracking-[0.2em] text-white/35 transition-colors group-hover:text-accent">
                   {step.n}
                 </span>
                 <div>
@@ -111,7 +111,7 @@ export function PaperLive() {
 
               <div className="relative mt-5 flex items-end justify-between">
                 <div>
-                  <div className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/30">
+                  <div className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
                     paper balance
                   </div>
                   <div className="mt-1 font-mono text-3xl font-semibold tabular-nums tracking-tight">
@@ -162,7 +162,7 @@ export function PaperLive() {
                 Go live on devnet
                 <span aria-hidden="true">-&gt;</span>
               </Link>
-              <p className="relative mt-2.5 text-center font-mono text-[9px] text-white/25">
+              <p className="relative mt-2.5 text-center font-mono text-[9px] text-white/35">
                 Live execution stays on devnet during this release.
               </p>
             </div>

@@ -132,7 +132,7 @@ export function FirstTrade() {
               <span className="size-1.5 animate-ember rounded-full bg-accent" />
               scanning 24 markets
             </div>
-            <span className="font-mono text-[9px] text-white/25">
+            <span className="font-mono text-[9px] text-white/35">
               last pass 12s ago
             </span>
           </div>
@@ -156,7 +156,7 @@ export function FirstTrade() {
                     {market.venue}
                   </div>
                 </div>
-                <span className="hidden font-mono text-[9px] text-white/30 sm:inline">
+                <span className="hidden font-mono text-[9px] text-white/40 sm:inline">
                   {market.venue}
                 </span>
                 <div className="flex items-center gap-3">

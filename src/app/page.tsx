@@ -204,7 +204,7 @@ export default function Home() {
                 </span>
               </a>
             </div>
-            <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.16em] text-white/30 sm:text-[10px]">
+            <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.16em] text-white/40 sm:text-[10px]">
               Non-custodial <span className="mx-1.5 text-white/15">·</span> Paper
               first <span className="mx-1.5 text-white/15">·</span> Devnet
               execution
@@ -247,7 +247,7 @@ export default function Home() {
             <TerminalPreview />
           </Reveal>
 
-          <div className="mt-4 flex flex-col gap-2 font-mono text-[9px] text-white/30 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-4 flex flex-col gap-2 font-mono text-[10px] text-white/40 sm:flex-row sm:items-center sm:justify-between">
             <span>
               Live funding from Phoenix. Prediction odds from pm-AMM.{" "}
               <a
@@ -260,7 +260,7 @@ export default function Home() {
               </a>
               .
             </span>
-            <span className="text-white/20">paper mode shown</span>
+            <span className="text-white/30">paper mode shown</span>
           </div>
         </div>
       </section>
@@ -335,7 +335,7 @@ export default function Home() {
               View source
             </a>
           </Reveal>
-          <p className="mt-7 font-mono text-[9px] uppercase tracking-[0.16em] text-white/25">
+          <p className="mt-7 font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
             No custody. No mainnet execution. Full audit trail.
           </p>
         </div>
@@ -362,7 +362,7 @@ export default function Home() {
 
             {footer.map((column) => (
               <div key={column.title}>
-                <h3 className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/30">
+                <h3 className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/40">
                   {column.title}
                 </h3>
                 <ul className="mt-3.5 space-y-2.5">
@@ -392,7 +392,7 @@ export default function Home() {
             ))}
           </div>
 
-          <div className="mt-12 flex flex-col gap-3 border-t border-white/[0.06] pt-6 text-[11px] text-white/30 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-12 flex flex-col gap-3 border-t border-white/[0.06] pt-6 text-[11px] text-white/40 sm:flex-row sm:items-center sm:justify-between">
             <p>© 2026 PerpsAI. Educational tool, not financial advice.</p>
             <p>
               Data by{" "}

@@ -26,7 +26,7 @@ function Panel({
 
 function Eyebrow({ children }: { children: ReactNode }) {
   return (
-    <div className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/35">
+    <div className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/45">
       {children}
     </div>
   );
@@ -153,7 +153,7 @@ export function AgentBento() {
             </div>
           ))}
         </div>
-        <p className="mt-3 font-mono text-[9px] leading-relaxed text-white/30">
+        <p className="mt-3 font-mono text-[9px] leading-relaxed text-white/40">
           Each agent keeps its own gates, capital, and decision history.
         </p>
       </Panel>
@@ -174,7 +174,7 @@ export function AgentBento() {
               key={label}
               className="flex items-center justify-between rounded-lg border border-white/[0.06] bg-white/[0.02] px-2.5 py-2"
             >
-              <span className="font-mono text-[9px] uppercase tracking-wider text-white/35">
+              <span className="font-mono text-[9px] uppercase tracking-wider text-white/40">
                 {label}
               </span>
               <span className="flex items-center gap-2 font-mono text-[10px]">
@@ -184,7 +184,7 @@ export function AgentBento() {
             </div>
           ))}
         </div>
-        <p className="mt-3 font-mono text-[9px] leading-relaxed text-white/30">
+        <p className="mt-3 font-mono text-[9px] leading-relaxed text-white/40">
           Click any value in the terminal to open the call that produced it.
         </p>
       </Panel>
