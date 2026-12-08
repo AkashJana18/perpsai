@@ -19,7 +19,7 @@ interface BadgeProps {
 export function Badge({ tone = "neutral", children, className = "" }: BadgeProps) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider ${tones[tone]} ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-[6px] border px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider ${tones[tone]} ${className}`}
     >
       {children}
     </span>

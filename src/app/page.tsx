@@ -84,7 +84,7 @@ export default function Home() {
             <span className="font-display text-lg font-semibold tracking-tight">
               PerpsAI
             </span>
-            <span className="rounded-full border border-line bg-badge px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-white/50">
+            <span className="rounded-[6px] border border-line bg-badge px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-white/50">
               working name
             </span>
           </div>
@@ -111,7 +111,7 @@ export default function Home() {
         <section className="relative py-16 sm:py-24">
           <div aria-hidden className="beam-gold" />
           <div className="relative max-w-3xl">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-accent/25 bg-panel px-3 py-1 font-mono text-xs tracking-wide text-accent-highlight shadow-glow-soft">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-[6px] border border-accent/25 bg-panel px-3 py-1 font-mono text-xs tracking-wide text-accent-highlight shadow-glow-soft">
               <span className="size-1.5 animate-ember rounded-full bg-accent shadow-[0_0_8px_2px_rgba(217,164,65,0.55)]" />
               Live on Solana, December 2026
             </div>

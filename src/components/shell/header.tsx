@@ -28,7 +28,7 @@ export function Header() {
         </Badge>
         {authenticated && address ? (
           <div className="flex items-center gap-2">
-            <span className="rounded-full border border-line bg-badge px-2.5 py-1 font-mono text-xs text-white/80">
+            <span className="rounded-[6px] border border-line bg-badge px-2.5 py-1 font-mono text-xs text-white/80">
               {shortAddress(address)}
             </span>
             <Button variant="ghost" size="sm" onClick={() => void logout()}>
@@ -37,7 +37,7 @@ export function Header() {
           </div>
         ) : (
           <Button
-            variant="secondary"
+            variant="primary"
             size="sm"
             onClick={login}
             disabled={!ready}
