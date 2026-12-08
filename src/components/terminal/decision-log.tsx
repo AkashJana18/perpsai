@@ -27,7 +27,6 @@ function timeOf(iso: string): string {
 export function DecisionLog() {
   const [decisions, setDecisions] = useState<DecisionEntry[] | null>(null);
   const [ticking, setTicking] = useState(false);
-  const [autoTick, setAutoTick] = useState(false);
   const [lastTick, setLastTick] = useState<TickResult | null>(null);
 
   const load = useCallback(async () => {
@@ -54,33 +53,31 @@ export function DecisionLog() {
 
   useEffect(() => {
     let cancelled = false;
-    fetch("/api/decisions")
-      .then((res) =>
-        res.ok ? (res.json() as Promise<{ decisions: DecisionEntry[] }>) : null,
-      )
-      .then((data) => {
-        if (!cancelled && data) setDecisions(data.decisions);
-      })
-      .catch(() => {
-        /* keep sample rows on failure */
-      });
+    const refresh = () => {
+      fetch("/api/decisions")
+        .then((res) =>
+          res.ok
+            ? (res.json() as Promise<{ decisions: DecisionEntry[] }>)
+            : null,
+        )
+        .then((data) => {
+          if (!cancelled && data) setDecisions(data.decisions);
+        })
+        .catch(() => {
+          /* keep the last rows on failure */
+        });
+    };
+    refresh();
+    const interval = setInterval(refresh, 20_000);
     return () => {
       cancelled = true;
+      clearInterval(interval);
     };
   }, []);
 
-  useEffect(() => {
-    if (!autoTick) return;
-    const interval = setInterval(() => {
-      void runTick();
-    }, 60_000);
-    return () => {
-      clearInterval(interval);
-    };
-  }, [autoTick, runTick]);
-
   const rows = decisions && decisions.length > 0 ? decisions : null;
   const showSample = rows === null;
+  const lastDecision = decisions?.[0]?.createdAt;
 
   return (
     <Card padded={false} className="overflow-hidden">
@@ -92,7 +89,7 @@ export function DecisionLog() {
           }
         />
         <div className="flex items-center gap-3">
-          {lastTick && (
+          {lastTick ? (
             <span className="font-mono text-[10px] text-white/40">
               {lastTick.ticked} decision{lastTick.ticked === 1 ? "" : "s"} this
               tick
@@ -100,18 +97,11 @@ export function DecisionLog() {
                 ? " (live data)"
                 : " (market data)"}
             </span>
-          )}
-          <button
-            type="button"
-            onClick={() => setAutoTick((current) => !current)}
-            className={`rounded-[10px] border px-3 py-1.5 font-mono text-xs transition-colors ${
-              autoTick
-                ? "border-accent/40 bg-accent/10 text-accent"
-                : "border-line text-white/50 hover:text-white"
-            }`}
-          >
-            auto: {autoTick ? "on" : "off"}
-          </button>
+          ) : lastDecision ? (
+            <span className="font-mono text-[10px] text-white/40">
+              last tick {timeOf(lastDecision)}
+            </span>
+          ) : null}
           <Button
             variant="primary"
             size="sm"
