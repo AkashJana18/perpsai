@@ -43,7 +43,7 @@ CoinGecko API, Phoenix perps data, PREDICT pm-AMM SDK, Supabase, Telegram.
 | --- | --- | --- |
 | COINGECKO_API_KEY | yes for live data | Pro or demo tier, auto-detected |
 | NEXT_PUBLIC_PRIVY_APP_ID | for wallet auth | From the Privy dashboard |
-| OPENAI_API_KEY or ANTHROPIC_API_KEY | no | Agent falls back to rule parsing |
+| OPENAI_API_KEY + OPENAI_BASE_URL | no | Any OpenAI-compatible API works, Groq free tier included. Agent falls back to rule parsing without it |
 | SUPABASE_URL + SUPABASE_ANON_KEY | no | Falls back to in-memory storage |
 | TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID | no | Paper tick alerts |
 | SOLANA_DEVNET_KEYPAIR_BASE58 | no | pm-AMM builder wallet, auto-generated otherwise |
