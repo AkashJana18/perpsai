@@ -15,7 +15,7 @@ const features = [
   },
   {
     title: "Paper trade on live data",
-    body: "Your bot runs against live Drift funding, open interest, and CoinGecko prices. Zero risk, real market conditions.",
+    body: "Your bot runs against live Phoenix funding, order book depth, and CoinGecko prices. Zero risk, real market conditions.",
   },
   {
     title: "Decision log",
@@ -23,7 +23,7 @@ const features = [
   },
   {
     title: "Prediction edge",
-    body: "The agent compares market-implied odds on Drift BET and the pm-AMM against CoinGecko prices and flags disagreement.",
+    body: "The agent compares market-implied odds on the pm-AMM against CoinGecko prices and flags disagreement.",
   },
 ];
 
@@ -46,7 +46,7 @@ const steps = [
   {
     n: "04",
     title: "Go live",
-    body: "Trust the record? The same bot runs on Drift and prediction markets on Solana.",
+    body: "Trust the record? The same bot runs on Phoenix perps and prediction markets on Solana.",
   },
 ];
 
@@ -117,7 +117,7 @@ export default function Home() {
             <p className="mt-6 max-w-xl text-base leading-relaxed text-white/60 sm:text-lg">
               Describe a strategy in chat. PerpsAI builds the bot, paper-trades
               it on live data, explains every decision, then lets it run on
-              Drift and prediction markets on Solana.
+              Phoenix perps and prediction markets on Solana.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a

@@ -49,8 +49,8 @@ Prediction Markets hackathon, with data by CoinGecko.
 ## Recording notes
 
 - Record at 1080p, browser zoom 100%, dark mode only.
-- If Drift funding shows "data unavailable", say the value comes from the
-  Drift Data API when reachable and note the volume gate is live.
+- If Phoenix funding shows "data unavailable", say the value comes from
+  the Phoenix perps API when reachable and note the volume gate is live.
 - Keep the browser console closed. No terminal output needed on screen.
 - Upload to YouTube or Loom, link visible to anyone.
 - Cut nothing: judges want a working product, not a montage.
@@ -62,5 +62,5 @@ Prediction Markets hackathon, with data by CoinGecko.
   decision with the data behind it, then goes live."
 - CoinGecko role: market strip, portfolio balances and PnL, price and volume
   entry gates, trending panel. Data credited on every surface.
-- Solana usage: Privy embedded wallets, Drift and pm-AMM devnet execution,
-  Solana-native markets.
+- Solana usage: Privy embedded wallets, Phoenix perps data, pm-AMM devnet
+  market creation, Solana-native markets.

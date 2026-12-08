@@ -3,33 +3,35 @@ import { Card, CardHeader } from "@/components/ui/card";
 
 const venues = [
   {
-    name: "Drift perps",
-    detail: "SOL-PERP, BTC-PERP, ETH-PERP",
-    action: "paper and devnet live",
+    name: "Phoenix perps",
+    detail: "SOL, BTC, ETH perpetuals on the on-chain order book",
+    action: "live data and paper",
     tone: "accent" as const,
-    href: "https://drift.trade",
-  },
-  {
-    name: "Drift BET",
-    detail: "Prediction markets on Drift v2",
-    action: "paper mode",
-    tone: "up" as const,
-    href: "https://app.drift.trade/bet",
+    href: "https://phoenix.trade",
   },
   {
     name: "PREDICT pm-AMM",
     detail: "Open Paradigm pm-AMM on Solana",
-    action: "coming: create market from chat",
-    tone: "down" as const,
+    action: "create market from chat",
+    tone: "up" as const,
     href: "https://predict-pm-amm.dev",
+  },
+  {
+    name: "World ID",
+    detail: "Verified-human badge for strategies",
+    action: "coming",
+    tone: "down" as const,
+    href: "https://world.org",
   },
 ];
 
 const metrics = [
-  ["funding_rate_percent", "perp entry gate", "live from venue feeds"],
-  ["volume_24h_usd", "liquidity floor", "CoinGecko market data"],
+  ["funding_rate_percent", "perp entry gate", "Phoenix funding series"],
+  ["spread_bps", "liquidity quality gate", "Phoenix L2 order book"],
+  ["depth_usd", "slippage floor gate", "Phoenix L2 order book"],
+  ["volume_24h_usd", "liquidity floor gate", "CoinGecko market data"],
   ["implied_probability_percent", "bet and predict gate", "market price as probability"],
-  ["price_usd", "price level gate", "CoinGecko onchain and market charts"],
+  ["price_usd", "price level gate", "CoinGecko market charts"],
 ];
 
 export default function MarketsPage() {
@@ -49,7 +51,7 @@ export default function MarketsPage() {
               rel="noopener noreferrer"
               className="mt-3 inline-block font-mono text-xs text-accent hover:underline"
             >
-              open venue &rarr;
+              open &rarr;
             </a>
           </Card>
         ))}
@@ -83,8 +85,8 @@ export default function MarketsPage() {
           </table>
         </div>
         <p className="border-t border-line px-5 py-3 font-mono text-[10px] text-white/30">
-          Data by CoinGecko API. Venue data where reachable, demo data
-          otherwise, always labeled.
+          Data by CoinGecko API. Phoenix market data where reachable, demo
+          data otherwise, always labeled.
         </p>
       </Card>
     </div>

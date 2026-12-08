@@ -44,7 +44,7 @@ Validation, in order of strength:
 - Ship a working end-to-end loop: chat -> strategy -> paper bot -> decision
   log -> devnet live execution, before Dec 7.
 - Use CoinGecko API as the market data brain and credit it on every screen.
-- Use Solana execution surfaces (Drift perps and Drift BET, PREDICT
+- Use Solana execution surfaces (Phoenix perps, PREDICT
   pm-AMM) for paper and devnet live modes.
 - Look and feel as professional as Trenchers.ai on day one.
 
@@ -61,7 +61,7 @@ Validation, in order of strength:
 
 ## 4. Users
 
-Primary: Solana traders who already use Drift or prediction markets and want
+Primary: Solana traders who already use Phoenix or prediction markets and want
 an agent that trades their rules while they are away, with receipts for every
 decision.
 
@@ -78,14 +78,14 @@ wallet and basic trading vocabulary. Fiat on-ramps are out of scope.
 2. Describe. Chat message becomes a structured strategy: market, direction,
    entry gates, exit rules, risk limits. The agent asks clarifying questions
    instead of guessing.
-3. Paper trade. The bot runs on live data (Drift Data API for perps and BET
-   markets, CoinGecko for prices, funding context, news and trending) and
-   simulates fills. Paper fills use realistic slippage assumptions.
+3. Paper trade. The bot runs on live data (Phoenix funding and order book
+   depth, CoinGecko prices, volume, news and trending) and simulates
+   fills. Paper fills use realistic slippage assumptions.
 4. Decision log. Every simulated trade is logged with the data that
    triggered it, and every number links to its source call. This is the
    trust layer and the main differentiator.
-5. Go live. Same bot executes on devnet (Drift devnet, pm-AMM devnet
-   faucets) during the hackathon. Mainnet execution is post-hackathon.
+5. Go live. Same bot executes on devnet (pm-AMM devnet faucets) during
+   the hackathon. Phoenix mainnet execution is post-hackathon.
 
 ## 6. Features
 
@@ -95,17 +95,18 @@ wallet and basic trading vocabulary. Fiat on-ramps are out of scope.
   adapter) and portfolio view from CoinGecko onchain endpoints.
 - Chat composer with agent responses; strategy extraction to structured
   JSON (market, direction, entry gates, exit rules, risk).
-- Paper engine running against live data for Drift SOL-PERP (funding rate,
-  volume gates) and one Drift BET market (implied probability gate).
+- Paper engine running against live data for Phoenix SOL-PERP (funding rate,
+  spread, depth, and volume gates) and one prediction market (implied
+  probability gate).
 - Decision log with per-trade reasons and source-cited numbers.
-- One live devnet execution: small SOL-PERP order on Drift devnet.
+- One live devnet execution: create a market through the PREDICT pm-AMM.
 - Landing page with pitch, live demo link, and attribution footer.
 - "Data by CoinGecko API" attribution wherever CoinGecko data appears.
 
 ### P1 (by Dec 14, Long Tail submission)
 
 - Prediction layer: implied probability vs CoinGecko price disagreement
-  badge for Drift BET and pm-AMM markets.
+  badge for pm-AMM markets.
 - "Create a market from chat" using @pm-amm/sdk on devnet (claims the
   PREDICT Spark bounty only if pm-AMM is a core part, which this makes
   true).
@@ -144,7 +145,7 @@ Layers, top to bottom:
 - Services:
   - marketdata: CoinGecko Pro API client (onchain, news, insights,
     trending, market charts).
-  - venues: Drift Data API reads plus @drift-labs/sdk for devnet orders;
+  - venues: Phoenix perps API reads (funding, order book) plus @pm-amm/sdk;
     @pm-amm/sdk for market creation and swaps.
   - llm: provider-agnostic chat and strategy extraction with tool calls.
     Provider selected by env var (defaults to OpenAI-compatible endpoint).
@@ -156,7 +157,8 @@ Layers, top to bottom:
 
 Data flow for a paper tick:
 
-1. Cron or manual tick fetches a snapshot (Drift funding, OI, price;
+1. Cron or manual tick fetches a snapshot (Phoenix funding and book depth,
+   CoinGecko price and volume;
    CoinGecko price and 24h change; optional news).
 2. For each active paper strategy, gates are evaluated against the
    snapshot.
@@ -181,8 +183,8 @@ LLM flow for chat:
 | Fonts | Geist and Geist Mono (next/font) |
 | Auth | Privy (@privy-io/react-auth) with wallet adapter fallback |
 | Market data | CoinGecko Pro API, Analyst plan (free until Dec 31) |
-| Perps | @drift-labs/sdk, Drift Data API (data.api.drift.trade REST + WS) |
-| Prediction markets | @pm-amm/sdk (PREDICT pm-AMM), Drift BET via Drift SDK |
+| Perps | Phoenix REST (perp-api.phoenix.trade funding and order book) |
+| Prediction markets | @pm-amm/sdk (PREDICT pm-AMM) |
 | LLM | OpenAI-compatible provider via env (OPENAI_API_KEY or ANTHROPIC_API_KEY) |
 | Persistence | Supabase Postgres |
 | Alerts | Telegram Bot API |

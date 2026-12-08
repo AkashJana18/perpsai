@@ -2,8 +2,8 @@
 
 AI-native trading copilot for Solana perpetuals and prediction markets.
 Describe a strategy in chat. PerpsAI builds the bot, paper-trades it on
-live data, shows you why every trade was made, then lets it run on Drift
-and prediction markets on Solana.
+live data, shows you why every trade was made, then lets it run on Phoenix
+perps and prediction markets on Solana.
 
 Built for the Solana Foundation Perps and Prediction Markets hackathon
 (Dec 1-8) and the CoinGecko x Superteam Long Tail hackathon (Dec 1-15).
@@ -17,14 +17,15 @@ Built for the Solana Foundation Perps and Prediction Markets hackathon
 ## Stack
 
 Next.js 16 (App Router, Turbopack), TypeScript, Tailwind CSS v4, Privy,
-CoinGecko API, Drift Data API, PREDICT pm-AMM SDK, Supabase, Telegram.
+CoinGecko API, Phoenix perps data, PREDICT pm-AMM SDK, Supabase, Telegram.
 
 ## What works today
 
 - Agent chat: describe a strategy, get a structured strategy card
   (LLM when keys are set, rule-based fallback otherwise).
 - Paper engine: Run paper tick evaluates entry gates against live
-  CoinGecko data (price, volume) and Drift funding when reachable, and
+  CoinGecko data (price, volume) and Phoenix funding, spread, and depth
+  when reachable, and
   logs every decision with its reasons.
 - pm-AMM: create a prediction market on devnet from chat.
 - Live portfolio: connect a Solana wallet with Privy and see onchain
