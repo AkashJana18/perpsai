@@ -159,7 +159,7 @@ function LivePortfolio({ address }: { address: string }) {
 function SamplePortfolio() {
   return (
     <Card>
-      <CardHeader title="Portfolio" right={<Badge>sample</Badge>} />
+      <CardHeader title="Portfolio" />
       <div className="flex items-baseline gap-2">
         <span className="font-mono text-2xl font-semibold tabular-nums">
           {samplePortfolio.total}

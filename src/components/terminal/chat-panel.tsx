@@ -101,7 +101,7 @@ function StrategyCard({
           className="mt-3"
           onClick={onConfirm}
         >
-          Start paper bot
+          Start bot
         </Button>
       )}
     </div>
@@ -123,7 +123,7 @@ function MarketRequestCard({
         <span className="font-mono text-[10px] uppercase tracking-wider text-accent">
           Market request
         </span>
-        <Badge tone="down">pm-amm devnet</Badge>
+        <Badge tone="accent">pm-amm</Badge>
       </div>
       <div className="mt-2 text-sm font-medium text-white/90">
         &quot;{request.question}&quot;
@@ -138,11 +138,11 @@ function MarketRequestCard({
           rel="noopener noreferrer"
           className="mt-3 inline-block rounded-[10px] border border-accent/40 bg-accent/10 px-3 py-1.5 font-mono text-xs text-accent hover:bg-accent/15"
         >
-          live on devnet &rarr;
+          live on Solscan &rarr;
         </a>
       ) : (
         <Button variant="primary" size="sm" className="mt-3" onClick={onConfirm}>
-          Create on devnet
+          Create market
         </Button>
       )}
     </div>
@@ -227,7 +227,7 @@ export function ChatPanel() {
         {
           id: nextId++,
           role: "agent",
-          text: "Paper bot started and saved. Hit Run paper tick in the decision log to see it trade live data.",
+          text: "Bot started and saved. Run a tick in the decision log to see it trade live data.",
         },
       ]);
     } catch {

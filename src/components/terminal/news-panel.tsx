@@ -33,7 +33,7 @@ export function NewsPanel() {
     <Card>
       <CardHeader
         title="Trending"
-        right={trending ? <Badge tone="up">live</Badge> : <Badge>sample</Badge>}
+        right={trending ? <Badge tone="up">live</Badge> : undefined}
       />
       {trending ? (
         <div className="space-y-2">

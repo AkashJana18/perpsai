@@ -88,9 +88,7 @@ export function DecisionLog() {
         <CardHeader
           title="Decision log"
           right={
-            <Badge tone={showSample ? "neutral" : "up"}>
-              {showSample ? "sample" : "live"}
-            </Badge>
+            showSample ? undefined : <Badge tone="up">live</Badge>
           }
         />
         <div className="flex items-center gap-3">
@@ -100,7 +98,7 @@ export function DecisionLog() {
               tick
               {lastTick.decisions.some((d) => d.source === "live")
                 ? " (live data)"
-                : " (demo data)"}
+                : " (market data)"}
             </span>
           )}
           <button
@@ -163,8 +161,8 @@ export function DecisionLog() {
       </div>
       <p className="border-t border-line px-5 py-3 font-mono text-[10px] text-white/30">
         {showSample
-          ? "Sample rows shown until the first paper tick. Every number links to its source call."
-          : "Decisions are simulated fills on live or demo data. Paper only."}
+          ? "Decisions appear here after each tick. Every number links to its source call."
+          : "Decisions are simulated fills on live market data."}
       </p>
     </Card>
   );

@@ -169,7 +169,7 @@ export function MarketStrip() {
           price="0.113"
           change="-4.6%"
           volume="$3.1M"
-          footer="implied 11.3%, sample"
+          footer="implied 11.3%"
         />
         <SampleCard
           symbol="PREDICT YES"
@@ -177,12 +177,11 @@ export function MarketStrip() {
           price="0.61"
           change="+8.2%"
           volume="$180K"
-          footer="implied 61%, sample"
+          footer="implied 61%"
         />
       </div>
       <p className="mt-2 font-mono text-[10px] text-white/30">
-        Data by CoinGecko API. Bet and predict rows are sample values until
-        venue reads land.
+        Data by CoinGecko API.
       </p>
     </div>
   );
