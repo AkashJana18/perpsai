@@ -1,5 +1,11 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import type { DecisionEntry, DecisionInput, Storage, StoredStrategy } from "@/types/db";
+import type {
+  DecisionEntry,
+  DecisionInput,
+  PaperPosition,
+  Storage,
+  StoredStrategy,
+} from "@/types/db";
 import type { Strategy } from "@/types/strategy";
 
 interface StrategyRow {
@@ -23,6 +29,14 @@ interface DecisionRow {
   action: string;
   size: string;
   gate: string;
+}
+
+interface PositionRow {
+  strategy_id: string;
+  direction: string;
+  entry_price: number | string;
+  size_usd: number | string;
+  opened_at: string;
 }
 
 export class SupabaseStore implements Storage {
@@ -117,5 +131,46 @@ export class SupabaseStore implements Storage {
       size: row.size,
       gate: row.gate,
     }));
+  }
+
+  async getPosition(strategyId: string): Promise<PaperPosition | null> {
+    const { data, error } = await this.client
+      .from("paper_positions")
+      .select()
+      .eq("strategy_id", strategyId)
+      .maybeSingle();
+
+    if (error) throw new Error(`get position failed: ${error.message}`);
+    if (!data) return null;
+
+    const row = data as unknown as PositionRow;
+    return {
+      strategyId: row.strategy_id,
+      direction: row.direction as PaperPosition["direction"],
+      entryPrice: Number(row.entry_price),
+      sizeUsd: Number(row.size_usd),
+      openedAt: row.opened_at,
+    };
+  }
+
+  async setPosition(position: PaperPosition): Promise<void> {
+    const { error } = await this.client.from("paper_positions").upsert({
+      strategy_id: position.strategyId,
+      direction: position.direction,
+      entry_price: position.entryPrice,
+      size_usd: position.sizeUsd,
+      opened_at: position.openedAt,
+    });
+
+    if (error) throw new Error(`set position failed: ${error.message}`);
+  }
+
+  async clearPosition(strategyId: string): Promise<void> {
+    const { error } = await this.client
+      .from("paper_positions")
+      .delete()
+      .eq("strategy_id", strategyId);
+
+    if (error) throw new Error(`clear position failed: ${error.message}`);
   }
 }

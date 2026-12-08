@@ -1,5 +1,11 @@
 import { randomUUID } from "node:crypto";
-import type { DecisionEntry, DecisionInput, Storage, StoredStrategy } from "@/types/db";
+import type {
+  DecisionEntry,
+  DecisionInput,
+  PaperPosition,
+  Storage,
+  StoredStrategy,
+} from "@/types/db";
 import type { Strategy } from "@/types/strategy";
 
 /**
@@ -10,6 +16,7 @@ import type { Strategy } from "@/types/strategy";
 export class MemoryStore implements Storage {
   private strategies: StoredStrategy[] = [];
   private decisions: DecisionEntry[] = [];
+  private positions = new Map<string, PaperPosition>();
 
   async createStrategy(input: Strategy): Promise<StoredStrategy> {
     const stored: StoredStrategy = {
@@ -37,5 +44,17 @@ export class MemoryStore implements Storage {
 
   async listDecisions(): Promise<DecisionEntry[]> {
     return [...this.decisions];
+  }
+
+  async getPosition(strategyId: string): Promise<PaperPosition | null> {
+    return this.positions.get(strategyId) ?? null;
+  }
+
+  async setPosition(position: PaperPosition): Promise<void> {
+    this.positions.set(position.strategyId, position);
+  }
+
+  async clearPosition(strategyId: string): Promise<void> {
+    this.positions.delete(strategyId);
   }
 }

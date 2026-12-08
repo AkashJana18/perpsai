@@ -1,4 +1,4 @@
-import type { Strategy } from "@/types/strategy";
+import type { Direction, Strategy } from "@/types/strategy";
 
 export interface StoredStrategy extends Strategy {
   id: string;
@@ -22,9 +22,20 @@ export interface DecisionEntry extends DecisionInput {
   createdAt: string;
 }
 
+export interface PaperPosition {
+  strategyId: string;
+  direction: Direction;
+  entryPrice: number;
+  sizeUsd: number;
+  openedAt: string;
+}
+
 export interface Storage {
   createStrategy(input: Strategy): Promise<StoredStrategy>;
   listStrategies(): Promise<StoredStrategy[]>;
   appendDecision(input: DecisionInput): Promise<void>;
   listDecisions(): Promise<DecisionEntry[]>;
+  getPosition(strategyId: string): Promise<PaperPosition | null>;
+  setPosition(position: PaperPosition): Promise<void>;
+  clearPosition(strategyId: string): Promise<void>;
 }

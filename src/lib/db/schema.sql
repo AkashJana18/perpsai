@@ -31,8 +31,17 @@ create table if not exists decisions (
 create index if not exists decisions_created_at_idx
   on decisions (created_at desc);
 
+create table if not exists paper_positions (
+  strategy_id uuid primary key references strategies(id) on delete cascade,
+  direction text not null,
+  entry_price numeric not null,
+  size_usd numeric not null,
+  opened_at timestamptz not null default now()
+);
+
 alter table strategies enable row level security;
 alter table decisions enable row level security;
+alter table paper_positions enable row level security;
 
 -- Hackathon demo policy: anyone with the anon key can read and write.
 -- Tighten before mainnet live trading.
@@ -40,4 +49,7 @@ create policy "strategies open" on strategies
   for all using (true) with check (true);
 
 create policy "decisions open" on decisions
+  for all using (true) with check (true);
+
+create policy "paper positions open" on paper_positions
   for all using (true) with check (true);
