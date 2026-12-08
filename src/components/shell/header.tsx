@@ -15,7 +15,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-line bg-page-bg/90 px-4 backdrop-blur sm:px-6">
       <div className="flex items-center gap-2.5">
-        <span className="grid size-6 place-items-center rounded-md bg-gradient-to-br from-accent to-accent-2 font-mono text-xs font-bold text-accent-ink lg:hidden">
+        <span className="grid size-6 place-items-center rounded-md bg-gradient-to-br from-accent to-accent-2 font-mono text-xs font-bold text-accent-ink shadow-glow-soft lg:hidden">
           P
         </span>
         <span className="font-mono text-xs uppercase tracking-widest text-white/40">

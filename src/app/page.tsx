@@ -57,7 +57,7 @@ export default function Home() {
         {/* nav */}
         <header className="flex h-16 items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <span className="grid size-7 place-items-center rounded-[10px] bg-gradient-to-br from-accent to-accent-2 font-mono text-sm font-bold text-accent-ink">
+            <span className="grid size-7 place-items-center rounded-[10px] bg-gradient-to-br from-accent to-accent-2 font-mono text-sm font-bold text-accent-ink shadow-glow-soft">
               P
             </span>
             <span className="font-semibold tracking-tight">PerpsAI</span>
@@ -91,12 +91,23 @@ export default function Home() {
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                "radial-gradient(600px 420px at 78% 42%, rgba(20,241,149,0.10), transparent 70%), radial-gradient(520px 380px at 92% 70%, rgba(153,69,255,0.12), transparent 70%)",
+                "radial-gradient(640px 440px at 78% 42%, rgba(141,198,63,0.14), transparent 70%), radial-gradient(560px 400px at 94% 72%, rgba(0,147,218,0.16), transparent 70%), radial-gradient(420px 300px at 30% 85%, rgba(184,233,134,0.07), transparent 70%)",
+            }}
+          />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 opacity-50"
+            style={{
+              backgroundImage:
+                "linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)",
+              backgroundSize: "56px 56px",
+              maskImage: "linear-gradient(#000 55%, transparent)",
+              WebkitMaskImage: "linear-gradient(#000 55%, transparent)",
             }}
           />
           <div className="relative max-w-3xl">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-panel px-3 py-1 font-mono text-xs text-white/60">
-              <span className="size-1.5 rounded-full bg-accent" />
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-panel px-3 py-1 font-mono text-xs text-white/60 shadow-glow-soft">
+              <span className="size-1.5 rounded-full bg-accent shadow-[0_0_8px_2px_rgba(141,198,63,0.5)]" />
               Live on Solana, December 2026
             </div>
             <h1 className="text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
@@ -111,7 +122,7 @@ export default function Home() {
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
                 href="/terminal"
-                className="rounded-[10px] bg-gradient-to-r from-accent to-accent-2 px-5 py-2.5 text-sm font-semibold text-accent-ink transition-opacity hover:opacity-90"
+                className="rounded-[10px] bg-gradient-to-r from-accent to-accent-2 px-5 py-2.5 text-sm font-semibold text-accent-ink shadow-glow-soft transition-all hover:opacity-95 hover:shadow-glow"
               >
                 Try the paper mode
               </a>
@@ -214,7 +225,7 @@ export default function Home() {
         <footer className="border-t border-line py-10">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-2.5">
-              <span className="grid size-6 place-items-center rounded-md bg-gradient-to-br from-accent to-accent-2 font-mono text-xs font-bold text-accent-ink">
+              <span className="grid size-6 place-items-center rounded-md bg-gradient-to-br from-accent to-accent-2 font-mono text-xs font-bold text-accent-ink shadow-glow-soft">
                 P
               </span>
               <span className="text-sm font-medium">PerpsAI</span>

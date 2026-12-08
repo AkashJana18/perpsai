@@ -5,9 +5,34 @@ import { Sidebar } from "@/components/shell/sidebar";
 import { Header } from "@/components/shell/header";
 import { BottomNav } from "@/components/shell/bottom-nav";
 
+function AmbientGlow() {
+  return (
+    <div aria-hidden className="pointer-events-none fixed inset-0 -z-10">
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(720px 480px at 12% -12%, rgba(141,198,63,0.12), transparent 65%), radial-gradient(640px 460px at 96% 112%, rgba(0,147,218,0.14), transparent 65%), radial-gradient(420px 320px at 78% 28%, rgba(184,233,134,0.05), transparent 70%)",
+        }}
+      />
+      <div
+        className="absolute inset-0 opacity-50"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)",
+          backgroundSize: "56px 56px",
+          maskImage: "linear-gradient(#000 40%, transparent)",
+          WebkitMaskImage: "linear-gradient(#000 40%, transparent)",
+        }}
+      />
+    </div>
+  );
+}
+
 export function Shell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen bg-page-bg">
+      <AmbientGlow />
       <Sidebar />
       <div className="lg:pl-56">
         <Header />

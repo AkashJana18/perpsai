@@ -31,7 +31,7 @@ function formatVolume(value: number | null): string {
 function LiveCard({ quote }: { quote: LiveQuote }) {
   const up = quote.change24h >= 0;
   return (
-    <div className="rounded-xl border border-line bg-panel p-4 shadow-panel transition-colors hover:border-line-strong">
+    <div className="rounded-xl border border-line bg-panel p-4 shadow-panel transition-all hover:border-accent/25 hover:shadow-glow-soft">
       <div className="flex items-center justify-between">
         <span className="font-mono text-xs font-medium text-white/80">
           {quote.symbol}
